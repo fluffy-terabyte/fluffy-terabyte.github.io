@@ -133,8 +133,15 @@ h2 { margin-bottom: .5rem; font-size: 1.125rem; font-weight: 600; line-height: 1
 }
 .contact a:hover { background: #fff; }
 .contact svg { width: 1.5rem; fill: currentColor; }
-footer { padding: .5rem; text-align: center; }
-.motion-toggle {
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 1rem;
+  padding: .5rem;
+}
+.motion-toggle, .source {
   min-height: 2.75rem;
   padding: 0 1rem;
   border: 0;
@@ -145,7 +152,11 @@ footer { padding: .5rem; text-align: center; }
   font-size: .875rem;
   cursor: pointer;
 }
-.motion-toggle:hover { color: #fff; text-decoration: underline; }
+.motion-toggle:hover, .source:hover { color: #fff; text-decoration: underline; }
+.source { display: flex; align-items: center; gap: .5rem; }
+.source svg { fill: currentColor; }
+.heart { width: .875rem; height: .75rem; color: var(--lilac); }
+.github { width: 1.25rem; height: 1.25rem; }
 :focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; }
 .contact a:focus-visible { outline-color: var(--ink); }
 @media (max-width: 480px) {
