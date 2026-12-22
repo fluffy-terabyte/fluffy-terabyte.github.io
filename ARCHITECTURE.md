@@ -12,6 +12,7 @@ One public page, one error page, and no build step.
 | `css/not-found.css` | Look of `404.html` |
 | `js/motion.js` | Animation preference and the pause button |
 | `js/email.js` | Contact address, built in the browser |
+| `fonts/` | Unmodified Latin font files and their licenses |
 | `img/` | Avatar, backgrounds, icons and the share image |
 | `tests/` | Checks on the files that get published |
 | `_config.yml` | Keeps documents and tests out of the published site |

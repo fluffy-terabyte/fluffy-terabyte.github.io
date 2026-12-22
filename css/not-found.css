@@ -1,3 +1,9 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url(/fonts/inter-latin.woff2) format("woff2");
+}
 body { min-height: 100vh; margin: 0; padding: 1.5rem; box-sizing: border-box; display: grid; place-content: center; justify-items: center; gap: 1rem; text-align: center; background: #E2CDFE url(/img/hexagons-still.svg) center / cover; color: #fff; font: 700 1.125rem/1.4 Inter, system-ui, sans-serif; }
 main { max-width: 26rem; padding: 2rem; background: #343336; }
 img { width: 10rem; height: 10rem; border-radius: 50%; }
