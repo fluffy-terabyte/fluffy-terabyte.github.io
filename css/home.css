@@ -27,6 +27,7 @@ body::before {
   inset: 0;
   z-index: -1;
   background: var(--hexagons) center / cover no-repeat;
+  opacity: .35;
 }
 .card {
   width: 37.5rem;
@@ -38,7 +39,7 @@ body::before {
 header { padding: 1rem 1.5rem 1.5rem; text-align: center; color: var(--ink); }
 .avatar {
   display: block;
-  width: min(20rem, 78vw);
+  width: min(14rem, 60vw);
   height: auto;
   aspect-ratio: 1;
   margin: 0 auto .5rem;
@@ -47,9 +48,11 @@ header { padding: 1rem 1.5rem 1.5rem; text-align: center; color: var(--ink); }
   border-radius: 50%;
 }
 h1 {
-  font-size: clamp(2.75rem, 13vw, 4rem);
-  font-weight: 900;
-  line-height: 1.1;
+  font-family: "Jersey 10", Inter, system-ui, sans-serif;
+  font-size: clamp(3.5rem, 20vw - .5rem, 5.5rem);
+  font-weight: 400;
+  font-variant-ligatures: none;
+  line-height: .9;
 }
 .tagline { margin-top: .5rem; font-size: 1.125rem; font-weight: 500; }
 .tagline strong { display: block; font-weight: 700; }
