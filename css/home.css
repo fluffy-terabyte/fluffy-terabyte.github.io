@@ -65,7 +65,7 @@ h1 {
   font-variant-ligatures: none;
   line-height: .9;
 }
-.tagline { margin-top: .5rem; font-size: 1.125rem; font-weight: 500; }
+.tagline { text-wrap: balance; margin-top: .5rem; font-size: 1.125rem; font-weight: 500; }
 .tagline strong { display: block; font-weight: 700; }
 a { color: inherit; text-decoration: none; }
 .twitch {
@@ -74,7 +74,7 @@ a { color: inherit; text-decoration: none; }
   justify-content: center;
   gap: .75rem;
   min-height: 4rem;
-  margin: 1.5rem 1.5rem 0;
+  margin-top: 1rem;
   border-radius: .75rem;
   background: var(--lilac);
   color: var(--ink);
@@ -106,8 +106,9 @@ h2 { margin-bottom: .5rem; font-size: 1.125rem; line-height: 1.4; text-align: ce
 }
 .support a:hover { background: var(--lilac); color: var(--ink); }
 .support svg { width: 2rem; height: 2rem; }
-.about { padding: 1.25rem 1.5rem 1.5rem; text-align: center; }
-.about p { max-width: 28rem; margin: 0 auto; font-weight: 500; line-height: 1.5; text-wrap: balance; }
+.group:last-of-type { padding-bottom: 1.5rem; }
+.streams { padding: 1.25rem 1.5rem 0; text-align: center; }
+.streams p { max-width: 28rem; margin: 0 auto; font-weight: 500; line-height: 1.5; text-wrap: balance; }
 .contact { padding: 1rem 1.5rem; }
 .contact a {
   display: flex;
@@ -141,7 +142,6 @@ footer { padding: .5rem; text-align: center; }
 .contact a:focus-visible { outline-color: var(--ink); }
 @media (max-width: 480px) {
   .links li { width: 33.33%; }
-  .twitch { margin-inline: 1rem; }
-  .group, .about, .contact { padding-inline: 1rem; }
+  .streams, .group, .contact { padding-inline: 1rem; }
 }
 .still * { transition: none !important; }
