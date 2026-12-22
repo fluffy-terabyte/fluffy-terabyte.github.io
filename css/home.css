@@ -29,7 +29,7 @@ body {
   background: var(--lilac);
   color: #fff;
   font-family: Inter, system-ui, sans-serif;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
 }
 body::before {
@@ -44,7 +44,7 @@ body::before {
   width: 37.5rem;
   max-width: 100%;
   background: #343336 url(/img/noise.svg) center / 512px;
-  box-shadow: 0 0 5rem rgba(0, 0, 0, .2);
+  box-shadow: 0 .5rem 2rem rgba(42, 24, 56, .2);
 }
 .skyline { background: var(--lilac) var(--skyline) center / auto 100% repeat-x; }
 header { padding: 1rem 1.5rem 1.5rem; text-align: center; color: var(--ink); }
@@ -65,8 +65,8 @@ h1 {
   font-variant-ligatures: none;
   line-height: .9;
 }
-.tagline { text-wrap: balance; margin-top: .5rem; font-size: 1.125rem; font-weight: 500; }
-.tagline strong { display: block; font-weight: 700; }
+.tagline { text-wrap: balance; margin-top: .5rem; font-size: 1.125rem; }
+.tagline strong { display: block; font-weight: 600; }
 a { color: inherit; text-decoration: none; }
 .twitch {
   display: flex;
@@ -79,12 +79,13 @@ a { color: inherit; text-decoration: none; }
   background: var(--lilac);
   color: var(--ink);
   font-size: 1.25rem;
-  transition: background-color .25s ease;
+  font-weight: 600;
+  transition: background-color .2s ease;
 }
 .twitch svg { width: 2.25rem; fill: currentColor; }
 .twitch:hover { background: #fff; }
-.group { padding: 1.25rem 1.5rem 0; }
-h2 { margin-bottom: .5rem; font-size: 1.125rem; line-height: 1.4; text-align: center; }
+.group { padding: 1.5rem 1.5rem 0; }
+h2 { margin-bottom: .5rem; font-size: 1.125rem; font-weight: 600; line-height: 1.4; text-align: center; }
 .group ul { display: flex; flex-wrap: wrap; justify-content: center; list-style: none; }
 .group svg { fill: currentColor; }
 .links { row-gap: .5rem; }
@@ -102,13 +103,13 @@ h2 { margin-bottom: .5rem; font-size: 1.125rem; line-height: 1.4; text-align: ce
   min-height: 3.5rem;
   border: 2px solid var(--lilac);
   border-radius: .75rem;
-  transition: background-color .25s ease, color .25s ease;
+  transition: background-color .2s ease, color .2s ease;
 }
 .support a:hover { background: var(--lilac); color: var(--ink); }
 .support svg { width: 2rem; height: 2rem; }
 .group:last-of-type { padding-bottom: 1.5rem; }
-.streams { padding: 1.25rem 1.5rem 0; text-align: center; }
-.streams p { max-width: 28rem; margin: 0 auto; font-weight: 500; line-height: 1.5; text-wrap: balance; }
+.streams { padding: 1.5rem 1.5rem 0; text-align: center; }
+.streams p { max-width: 28rem; margin: 0 auto; line-height: 1.5; text-wrap: balance; }
 .streams p a {
   position: relative;
   color: var(--lilac);
@@ -128,8 +129,7 @@ h2 { margin-bottom: .5rem; font-size: 1.125rem; line-height: 1.4; text-align: ce
   border-radius: .75rem;
   background: rgba(226, 205, 254, .55);
   color: var(--ink);
-  font-size: 1.0625rem;
-  transition: background-color .25s ease;
+  transition: background-color .2s ease;
 }
 .contact a:hover { background: #fff; }
 .contact svg { width: 1.5rem; fill: currentColor; }

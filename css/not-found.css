@@ -4,11 +4,12 @@
   font-display: swap;
   src: url(/fonts/inter-latin.woff2) format("woff2");
 }
-body { min-height: 100vh; margin: 0; padding: 1.5rem; box-sizing: border-box; display: grid; place-content: center; justify-items: center; gap: 1rem; text-align: center; background: #E2CDFE url(/img/hexagons-still.svg) center / cover; color: #fff; font: 700 1.125rem/1.4 Inter, system-ui, sans-serif; }
+body { min-height: 100vh; margin: 0; padding: 1.5rem; box-sizing: border-box; display: grid; place-content: center; justify-items: center; gap: 1rem; text-align: center; background: #E2CDFE; color: #fff; font: 500 1.125rem/1.4 Inter, system-ui, sans-serif; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(/img/hexagons-still.svg) center / cover; opacity: .35; }
 main { max-width: 26rem; padding: 2rem; background: #343336; }
 img { width: 10rem; height: 10rem; border-radius: 50%; }
-h1 { margin: 1rem 0 .5rem; font-size: 1.75rem; line-height: 1.2; }
+h1 { margin: 1rem 0 .5rem; font-weight: 600; font-size: 1.75rem; line-height: 1.2; }
 p { margin: 0 0 1.5rem; }
-a { display: inline-block; padding: .9rem 1.5rem; border-radius: .75rem; background: #E2CDFE; color: #2a1838; text-decoration: none; }
+a { display: inline-block; padding: 1rem 1.5rem; font-weight: 600; border-radius: .75rem; background: #E2CDFE; color: #2a1838; text-decoration: none; }
 a:hover { background: #fff; }
 a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
