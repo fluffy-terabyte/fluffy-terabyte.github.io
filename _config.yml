@@ -1,0 +1,8 @@
+exclude:
+  - AGENTS.md
+  - ARCHITECTURE.md
+  - CODESTYLE.md
+  - CONTRIBUTING.md
+  - README.md
+  - TODO.md
+  - tests
