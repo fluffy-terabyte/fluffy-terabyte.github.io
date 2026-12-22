@@ -18,6 +18,7 @@ One public page, one error page, and no build step.
 | `_config.yml` | Keeps documents and tests out of the published site |
 | `CNAME` | Custom domain used by GitHub Pages |
 | `robots.txt`, `sitemap.xml` | What search engines are offered |
+| `google2a279f1e2008a857.html` | Proves site ownership to Google Search Console. Keep it |
 
 DNS records live in Namecheap. The certificate and HTTPS settings live in
 GitHub Pages. Neither is controlled from this repository.
