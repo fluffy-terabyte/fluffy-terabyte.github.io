@@ -15,6 +15,7 @@ One public page, one error page, and no build step.
 | `fonts/` | Unmodified Latin font files and their licenses |
 | `img/` | Avatar, backgrounds, icons and the share image |
 | `tests/` | Checks on the files that get published |
+| `docs/` | Screenshot shown in the README |
 | `_config.yml` | Keeps documents and tests out of the published site |
 | `CNAME` | Custom domain used by GitHub Pages |
 | `robots.txt`, `sitemap.xml` | What search engines are offered |

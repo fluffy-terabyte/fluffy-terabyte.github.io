@@ -5,4 +5,5 @@ exclude:
   - CONTRIBUTING.md
   - README.md
   - TODO.md
+  - docs
   - tests
