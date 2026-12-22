@@ -58,7 +58,7 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(meta["og:description"], meta["description"])
 
     def test_email_is_not_in_the_html(self):
-        self.assertNotIn("@proton.me", Page("index.html").source)
+        self.assertNotIn("collab@", Page("index.html").source)
 
     def test_domain_and_sitemap(self):
         self.assertEqual((ROOT / "CNAME").read_text().strip(), "fluffybyte.me")
