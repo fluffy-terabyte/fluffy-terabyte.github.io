@@ -11,7 +11,7 @@
 ## What visitors can do
 
 - **Watch the stream.** The Twitch button comes first, next to the weekly schedule.
-- **Follow along.** Instagram, TikTok, YouTube, X and Discord are one tap away.
+- **Follow along.** Discord, TikTok, YouTube, Instagram and X are one tap away.
 - **Lend a hand.** Ko-fi and Throne have their own section, apart from the social links.
 - **Stop the motion.** A button pauses every animation, and the page remembers the choice. It starts paused for anyone whose device asks for reduced motion.
 - **Write an email.** The address is put together in the browser, so spam bots do not find it in the HTML.
