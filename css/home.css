@@ -30,6 +30,7 @@
   --px: 3px;
   --gutter: 1.5rem;
   --corner: 1.5rem;
+  --portrait: clamp(9.5rem, 100vh - 35rem, 15rem);
 }
 :root.evening { --far-1: #7c4991; --far-2: #834f98; --far-3: #8a56a0; --far-wire: #34163f; --shade-1: #4f2760; --shade-2: #562c67; --shade-3: #5e336f; --lamp: #ffa063; }
 :root.night { --far-1: #321540; --far-2: #351843; --far-3: #391d4c; --far-wire: #1c0a22; --shade-1: #240d2c; --shade-2: #280f31; --shade-3: #2e1238; --lamp: #dcc0e7; --liquid-1: #6e3c80; --liquid-2: #83509a; }
@@ -70,7 +71,8 @@ ul, ol { list-style: none; }
 .sky { position: relative; z-index: 0; overflow: hidden; overflow: clip; border-radius: var(--corner) var(--corner) 0 0; background: var(--sky); color: var(--ink); }
 #language { position: absolute; top: .5rem; right: .75rem; }
 header { padding: 1rem var(--gutter) 1.5rem; }
-.avatar { display: block; width: 10rem; height: 10rem; margin: 0 auto .5rem; padding: 3px; border: 8px dashed var(--turned); border-radius: 50%; }
+/* The portrait takes the height the rest of the card leaves free. */
+.avatar { display: block; width: var(--portrait); height: var(--portrait); margin: 0 auto .5rem; padding: 3px; border: 8px dashed var(--turned); border-radius: 50%; }
 .wordmark { display: block; width: calc(68 * 5px); max-width: 100%; margin: 0 auto; }
 .tagline { margin-top: .375rem; font-size: 1.0625rem; line-height: 1.35; }
 .tagline > * { display: block; }
@@ -79,7 +81,10 @@ header { padding: 1rem var(--gutter) 1.5rem; }
 .board { padding: 0 var(--gutter); }
 .stream { padding-top: 1.25rem; }
 .js .stream { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 6.75rem; }
-h2 { font-size: 2rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 2rem; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+#stream-time { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.25rem; letter-spacing: .015em; }
+#stream-time span:not(:only-child):first-child { word-spacing: .12em; }
+#stream-time span + span { color: var(--sky); }
 .stream-label { font-weight: 700; color: var(--carrot); }
 #stream-detail { margin-top: .125rem; text-wrap: balance; }
 .twitch, .support a { display: flex; align-items: center; justify-content: center; border-radius: .75rem; font-weight: 700; }
@@ -88,16 +93,17 @@ h2 { font-size: 2rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em
 .twitch { flex: 1; gap: .75rem; background: var(--sky); color: var(--ink); font-size: 1.25rem; }
 html:not(.js) .open-week { display: none; }
 .open-week { padding: 0 1.5rem; background: var(--turned); font-weight: 700; }
-.twitch svg { width: 2rem; }
+.twitch svg { width: 2rem; height: 2rem; }
 .twitch.live { background: var(--carrot); }
 nav { margin-top: 1.375rem; }
 nav ul { display: flex; justify-content: center; }
 .links li, .support li { flex: 1; }
 .links a { display: block; font-size: .9375rem; font-weight: 600; }
-.links svg { display: block; width: 2.5rem; height: 2.5rem; margin: 0 auto .125rem; }
+/* The icons are drawn on 16 pixels, so their size is always a multiple of it. */
+.links svg { display: block; width: 3rem; height: 3rem; margin: 0 auto; }
 .support { gap: .75rem; }
 .support a { gap: .5rem; min-height: 3rem; border: 2px solid var(--sky); }
-.support svg { flex: none; width: 1.75rem; height: 1.75rem; }
+.support svg { flex: none; width: 1.5rem; height: 1.5rem; }
 
 .week { width: 30rem; max-width: calc(100% - 1.5rem); max-height: calc(100% - 1.5rem); margin: auto; border: 0; border-radius: var(--corner); background: var(--sky); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 .5rem 2rem rgba(35, 14, 42, .5); }
 .week::backdrop { background: rgba(35, 14, 42, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -121,10 +127,10 @@ nav ul { display: flex; justify-content: center; }
 .day.next { border-radius: .75rem; background: var(--soil); color: var(--cream); }
 .day.live b { color: var(--carrot); }
 
-.email { display: flex; align-items: center; justify-content: center; gap: .375rem; width: fit-content; min-height: 2.75rem; margin: .5rem auto 0; padding: 0 .5rem .125rem; font-weight: 700; }
-.email svg { width: 1.375rem; }
-footer { margin-top: .5rem; border-radius: 0 0 var(--corner) var(--corner); background: var(--sky); color: var(--ink); }
-footer a { display: grid; place-items: center; min-height: 2.75rem; }
+footer { display: flex; justify-content: space-between; margin-top: 1.375rem; padding: 0 var(--gutter); border-radius: 0 0 var(--corner) var(--corner); background: var(--sky); color: var(--ink); }
+footer a { display: flex; align-items: center; gap: .5rem; min-height: 3rem; }
+.email { font-weight: 700; }
+.email svg { width: 1.5rem; height: 1.5rem; }
 :lang(en) > .love-es, :lang(es) > .love-en { display: none; }
 
 @media (hover: hover) {
@@ -132,21 +138,30 @@ footer a { display: grid; place-items: center; min-height: 2.75rem; }
   .quiet:hover { text-decoration: underline 3px; }
   .twitch:hover { background: var(--cream); }
   .open-week:hover { background: var(--sky); color: var(--ink); }
-  .links a:hover, .email:hover { color: var(--carrot); }
+  .links a:hover { color: var(--carrot); }
   .support a:hover { background: var(--sky); color: var(--ink); }
 }
 .twitch:active, nav a:active, .email:active, .quiet:active, .open-week:active, .close:active { scale: .97; }
 
 /* Short laptop windows. */
-@media (min-width: 40rem) and (max-height: 49rem) {
-  header { padding-top: .75rem; }
-  .avatar { width: 7rem; height: 7rem; border-width: 6px; }
+@media (min-width: 40rem) and (max-height: 52.75rem) {
+  :root { --portrait: clamp(9.5rem, 100vh - 34.25rem, 15rem); }
+  header { padding-block: .75rem 1rem; }
   .wordmark { width: calc(68 * 4px); }
+  .stream { padding-top: .75rem; }
+  .actions { margin-top: .75rem; }
+  .twitch, .open-week { min-height: 3rem; }
+  nav, footer { margin-top: 1rem; }
+}
+@media (min-width: 40rem) and (max-height: 44rem) {
+  :root { --portrait: clamp(9.5rem, 100vh - 31.5rem, 15rem); }
+  .tagline { display: flex; justify-content: center; gap: .875rem; }
+  nav, footer { margin-top: .75rem; }
+  .support a, footer a { min-height: 2.75rem; }
 }
 @media (max-width: 40rem) {
-  :root { --px: 2px; --gutter: 1rem; }
+  :root { --px: 2px; --gutter: 1rem; --portrait: clamp(11rem, 100vh - 38rem, 14rem); }
   header { padding-block: .75rem 1.125rem; }
-  .avatar { width: 8.5rem; height: 8.5rem; }
   .wordmark { width: calc(68 * 3px); }
   .tagline { font-size: clamp(.8125rem, 3.7vw, 1.0625rem); }
   .js .stream { min-height: 8rem; }
@@ -155,12 +170,13 @@ footer a { display: grid; place-items: center; min-height: 2.75rem; }
   .open-week { min-height: 3rem; }
   h2 { font-size: clamp(1.375rem, 7vw, 1.75rem); }
   .links a { font-size: clamp(.6875rem, 3.2vw, .875rem); }
-  .links svg { width: 2.25rem; height: 2.25rem; }
   .support { gap: .5rem; }
   .support a { gap: .375rem; font-size: clamp(.75rem, 3.25vw, 1rem); }
-  .support svg { width: 1.25rem; height: 1.25rem; }
+  .support svg { width: 1rem; height: 1rem; }
+  footer { font-size: .875rem; }
+  .email svg { width: 1rem; height: 1rem; }
 }
-@media (max-width: 22rem) { .support svg { display: none; } }
+@media (max-width: 22rem) { .support svg, .email svg { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .week[open] { animation: open-week .2s cubic-bezier(.2, .8, .2, 1); }
   @keyframes open-week { from { opacity: 0; translate: 0 1rem; } }

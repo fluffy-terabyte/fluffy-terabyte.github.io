@@ -39,9 +39,15 @@ GitHub Pages. Neither is controlled from this repository.
 - **Scripts share globals in order.** `language.js` defines `site` and
   `timezone.js` defines `timezone`. `schedule.js` reads both, so keep the order
   in `index.html`.
-- **Twitch owns the schedule.** The page reads the public calendar and the live
-  preview image, with no key. A cancelled week of a repeating stream is not in
+- **Twitch owns the schedule.** Every visit reads the public calendar, with no
+  key, and an open page reads it again every ten minutes. `USUAL_DAYS` only shows
+  when Twitch has no stream ahead or does not answer. A cancelled week of a repeating stream is not in
   the calendar, so its date goes in `DAYS_OFF`.
+- **Live means the channel is on.** The page asks for Twitch's live preview image,
+  never the calendar. Twitch keeps that answer for one minute while the channel is
+  off and five while it is on, so the notice can be that late.
+- **The icons are drawn on a grid of 16 pixels.** Show them at a multiple of 8 so
+  their edges stay sharp.
 - **The mascot is on hold.** Fluffysita's last version is in commit
   `b15ddce`, until her drawings and interactions are better.
 - **The town is decoration.** It draws 12 frames a second, stops while the page is

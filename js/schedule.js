@@ -1,6 +1,7 @@
-// The stream calendar and the live status come from Twitch, so there is nothing to
-// update here each week. Two settings are ours:
-// The usual days, in Colombia time, shown with a sprout until Twitch has the stream.
+// The stream calendar and the live status come from Twitch on every visit, so there is
+// nothing to update here each week. Two settings are ours:
+// The usual days, in Colombia time, shown with a sprout only when Twitch has no stream
+// ahead or does not answer.
 // day: 0 is Sunday, 1 is Monday, up to 6 for Saturday.
 const USUAL_DAYS = [
   { day: 2, time: '20:30' },
@@ -15,7 +16,8 @@ const DAYS_OFF = [];
 
 (() => {
   const CALENDAR = 'https://api.twitch.tv/helix/schedule/icalendar?broadcaster_id=1509377990';
-  // Twitch redirects this preview to a placeholder while the channel is offline.
+  // Whether the channel is on, whatever the calendar says: Twitch redirects this preview to a
+  // placeholder while it is offline.
   const LIVE_PREVIEW = 'https://static-cdn.jtvnw.net/previews-ttv/live_user_fluffy_byte-80x45.jpg';
   const TIMEOUT = 8e3;
   // Quick answers need no loading text.
@@ -24,6 +26,8 @@ const DAYS_OFF = [];
   const HOUR = 60 * MINUTE;
   const DAY = 24 * HOUR;
   const WEEK = 7 * DAY;
+  // How old the calendar can get on a page that stays open.
+  const FRESH = 10 * MINUTE;
   const COLOMBIA = 'America/Bogota';
   // Colombia has no daylight saving time.
   const COLOMBIA_OFFSET = -5 * 60 * MINUTE;
@@ -40,19 +44,26 @@ const DAYS_OFF = [];
   const hour = (date, timeZone) => formatter(timeZone, TIME).format(date);
   const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
-  const parseDate = (value) => {
-    const [, year, month, day, hours, minutes, utc] = value.match(/(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)\d\d(Z?)/);
-    return Date.UTC(year, month - 1, day, hours, minutes) - (utc ? 0 : COLOMBIA_OFFSET);
+  // Twitch writes the time of the zone chosen in its settings, such as TZID=/America/Bogota.
+  const parseDate = (block, name) => {
+    const [, zone = COLOMBIA, year, month, day, hours, minutes, utc] = block.match(new RegExp(`^${name}(?:;TZID=/?([^:;\\r\\n]+))?[^:\\r\\n]*:(\\d{4})(\\d\\d)(\\d\\d)T(\\d\\d)(\\d\\d)\\d\\d(Z?)`, 'm'));
+    const clock = Date.UTC(year, month - 1, day, hours, minutes);
+    if (utc) return clock;
+    const { year: y, month: m, day: d, hour: h, minute: n } = Object.fromEntries(
+      formatter(zone, { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }, 'en')
+        .formatToParts(clock).map(({ type, value }) => [type, Number(value)]),
+    );
+    return 2 * clock - Date.UTC(y, m - 1, d, h, n);
   };
   const parseCalendar = (text) => text.replace(/\r?\n[ \t]/g, '').split('BEGIN:VEVENT').slice(1).map((block) => {
     const field = (name) => {
       const value = block.match(new RegExp(`^${name}[^:\\r\\n]*:(.*)$`, 'm'))?.[1].trim() ?? '';
       return value.replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1');
     };
-    const start = parseDate(field('DTSTART'));
+    const start = parseDate(block, 'DTSTART');
     return {
       start,
-      length: parseDate(field('DTEND')) - start,
+      length: parseDate(block, 'DTEND') - start,
       title: field('SUMMARY'),
       game: field('CATEGORIES'),
       weekly: field('RRULE').includes('FREQ=WEEKLY'),
@@ -124,6 +135,7 @@ const DAYS_OFF = [];
 
   const days = document.getElementById('days');
   const twitch = document.getElementById('twitch-label');
+  const time = document.getElementById('stream-time');
   let shown = null;
 
   const row = (stream) => {
@@ -151,12 +163,12 @@ const DAYS_OFF = [];
   const describe = (next) => {
     const { kind, start, title, game } = shown;
     if (kind === 'live') {
-      return [next ? site.t('liveNext', { when: when(next.start) }) : '', site.t('liveTitle'), ''];
+      return [next ? site.t('liveNext', { when: when(next.start) }) : '', [site.t('liveTitle')], ''];
     }
     const label = kind === 'usual' ? site.t('usual') : `${site.t('nextStream')} ${timeLeft(start)}`;
     const about = kind === 'usual' ? site.t(failed ? 'offline' : 'usualDetail')
       : site.locale.startsWith('es') ? title : game;
-    return [label, capitalize(when(start)), about];
+    return [label, [capitalize(dayName(start)), hour(start, timezone.current)], about];
   };
 
   const render = () => {
@@ -168,8 +180,8 @@ const DAYS_OFF = [];
       return;
     }
     const announced = planned();
-    const habits = usual(announced);
     const next = announced.find(({ start }) => start > Date.now());
+    const habits = next ? [] : usual(announced);
     let streams = [...announced, ...habits];
     let current = null;
     if (live) {
@@ -194,13 +206,15 @@ const DAYS_OFF = [];
     if (!shown) return;
     const [label, title, detail] = describe(next);
     setText('stream-label', label);
-    setText('stream-time', title);
+    if (time.textContent !== title.join(' ')) time.replaceChildren(...title.flatMap((part, index) => [index ? ' ' : '', child('span', part)]));
     setText('stream-detail', detail);
   };
 
+  let asked = 0;
   const loadCalendar = async () => {
+    asked = Date.now();
     try {
-      const response = await fetch(CALENDAR, { signal: AbortSignal.timeout(TIMEOUT) });
+      const response = await fetch(CALENDAR, { cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT) });
       if (!response.ok) throw new Error(response.status);
       events = parseCalendar(await response.text());
       failed = false;
@@ -208,6 +222,7 @@ const DAYS_OFF = [];
       failed = true;
     }
   };
+  // Twitch keeps each answer: one minute while the channel is off, five while it is on.
   const checkLive = async () => {
     try {
       const { ok } = await fetch(LIVE_PREVIEW, { redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT) });
@@ -224,11 +239,13 @@ const DAYS_OFF = [];
     render();
   });
   setInterval(render, 30e3);
-  setInterval(async () => {
-    if (document.hidden) return;
-    await checkLive();
+  const refresh = async () => {
+    if (document.hidden || !loaded) return;
+    await Promise.all([checkLive(), Date.now() - asked > FRESH && loadCalendar()]);
     render();
-  }, 120e3);
+  };
+  setInterval(refresh, MINUTE);
+  document.addEventListener('visibilitychange', refresh);
   document.addEventListener('site:language', render);
   document.addEventListener('site:timezone', render);
 })();
