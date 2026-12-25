@@ -2,13 +2,13 @@
 :root {
   --sky: #e2bbf1;
   /* The town behind the card: its sky, its wires, the stains of its shadows and its windows. */
-  --far-1: #b283ca;
+  --far-1: #b78bce;
   --far-2: #bd92d1;
-  --far-3: #c9a3da;
-  --far-wire: #2c1236;
-  --shade-1: #5b2f6c;
-  --shade-2: #6e3c80;
-  --shade-3: #83509a;
+  --far-3: #c39bd5;
+  --far-wire: #472055;
+  --shade-1: #7f4f95;
+  --shade-2: #87579d;
+  --shade-3: #8f60a5;
   --lamp: #bd92d1;
   --liquid-1: #83509a;
   --liquid-2: #a472b7;
@@ -31,8 +31,8 @@
   --gutter: 1.5rem;
   --corner: 1.5rem;
 }
-:root.evening { --far-1: #75438a; --far-2: #834f98; --far-3: #925ea7; --far-wire: #1c0a22; --shade-1: #34163f; --shade-2: #472055; --shade-3: #5b2f6c; --lamp: #ffa063; }
-:root.night { --far-1: #2c1236; --far-2: #371742; --far-3: #44204f; --far-wire: #0f0413; --shade-1: #1c0a22; --shade-2: #280f31; --shade-3: #3b1a47; --lamp: #dcc0e7; --liquid-1: #6e3c80; --liquid-2: #83509a; }
+:root.evening { --far-1: #7c4991; --far-2: #834f98; --far-3: #8a56a0; --far-wire: #34163f; --shade-1: #4f2760; --shade-2: #562c67; --shade-3: #5e336f; --lamp: #ffa063; }
+:root.night { --far-1: #321540; --far-2: #351843; --far-3: #391d4c; --far-wire: #1c0a22; --shade-1: #240d2c; --shade-2: #280f31; --shade-3: #2e1238; --lamp: #dcc0e7; --liquid-1: #6e3c80; --liquid-2: #83509a; }
 html { scrollbar-color: var(--turned) var(--deep); -webkit-text-size-adjust: none; text-size-adjust: none; overflow-x: clip; }
 body {
   min-width: 320px;

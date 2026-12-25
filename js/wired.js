@@ -1,6 +1,6 @@
 // The town behind the card, seen on an old monitor: power lines that carry bits, houses whose
-// shadows crawl, and the laboratory of fluffy_byte's story. A bunny floats in the tube she came
-// from, and Conejito, the slime, waits by the broken one. The header is full of the same liquid.
+// shadows crawl, and Conejito, the slime of fluffy_byte's story, in the broken tube she came from.
+// The header is full of the same liquid.
 // Presses shake the lines and let bubbles go, and the mouse bends the signal.
 (() => {
   // Pixel art does not need the screen's frame rate.
@@ -23,15 +23,9 @@
   // For each wire: which end of the crossbars holds it, and how low that bar is.
   const WIRES = [[-17, 8], [-9, 8], [17, 8], [-13, 20], [13, 20], [0, 34]];
   const SAG = 13;
-  // The tubes: cells from the middle of the page, width, height and who is inside.
-  const TUBES = [
-    { offset: 152, width: 48, height: 118, guest: 'bunny' },
-    { offset: -182, width: 40, height: 34, guest: 'broken' },
-    { offset: 272, width: 34, height: 84, guest: 'slime' },
-    { offset: -290, width: 48, height: 104, guest: 'bunny' },
-  ];
+  // The broken tube: cells from the middle of the page, width and height of its glass.
+  const TUBE = { offset: -182, width: 40, height: 34 };
   // Marks: # is body, o is an eye.
-  const BUNNY = ['..##......##..', '.####....####.', '.####....####.', '.####....####.', '.####....####.', '..###....###..', '..##########..', '.############.', '.##oo####oo##.', '.##oo####oo##.', '.############.', '..##########..', '...########...', '..##########..', '.############.', '##.########.##', '...########...', '...########...', '...###..###...', '...##....##...', '...##....##...', '....#....#....'];
   const SLIME = ['...##....##...', '..###....###..', '..###....###..', '..####..####..', '..##########..', '.##oo####oo##.', '.##oo####oo##.', '##############', '##############'];
 
   const SKY = 0;
@@ -103,7 +97,7 @@
   const readTone = (style, name) => {
     const color = Number.parseInt(style.getPropertyValue(name).trim().slice(1), 16);
     const parts = [color >> 16, color >> 8 & 255, color & 255];
-    return [toPixel(...parts), toPixel(...parts.map((part) => Math.round(part * 0.955)))];
+    return [toPixel(...parts), toPixel(...parts.map((part) => Math.round(part * 0.975)))];
   };
 
   // The same number for the same place, so the town does not change when the page is resized.
@@ -287,56 +281,26 @@
     paint(layer, x, y + 1, 1, size, tone);
     paint(layer, x + size + 1, y + 1, 1, size, tone);
   };
-  const isBlinking = (time, phase) => (time + phase) % 4.7 < 0.2;
 
-  const drawTube = (layer, tube, time) => {
-    const { offset, width, height, guest } = tube;
+  const drawTube = (layer, time) => {
+    const { offset, width, height } = TUBE;
     const [dark, clear, shine] = layer.liquid;
     const bottom = layer.top + layer.height;
     const x = middle + offset - width / 2;
-    const top = bottom - height - 10;
     // The base, with its lights.
     paint(layer, x - 4, bottom - 10, width + 8, 10, layer.wire);
     for (let light = 0; light < 3; light += 1) {
       if (Math.sin(time * (1.1 + light * 0.6) + offset) > -0.2) paint(layer, x + 4 + light * 6, bottom - 6, 3, 2, light ? clear : layer.bit);
     }
-    if (guest === 'broken') {
-      // What is left of the glass, and the puddle.
-      for (let step = 0; step < width; step += 1) {
-        const edge = Math.abs(step - width / 2) / (width / 2);
-        const glass = Math.round(edge ** 2 * height * 0.8 + chance(step * 0.7 + 3) * 7);
-        paint(layer, x + step, bottom - 10 - glass, 1, glass, step < 2 || step > width - 3 ? shine : dark);
-      }
-      const squash = Math.sin(time * 2.6) > 0.55 ? 1 : 0;
-      paint(layer, x - 12, bottom - 2, width + 20, 2, clear);
-      paintMarks(layer, SLIME.slice(0, SLIME.length - squash), x + width / 2 - 14, bottom - 10 - (SLIME.length - squash) * 2, 2, shine, isBlinking(time, 1) ? shine : layer.wire);
-      return;
+    // What is left of the glass, and the puddle.
+    for (let step = 0; step < width; step += 1) {
+      const edge = Math.abs(step - width / 2) / (width / 2);
+      const glass = Math.round(edge ** 2 * height * 0.8 + chance(step * 0.7 + 3) * 7);
+      paint(layer, x + step, bottom - 10 - glass, 1, glass, step < 2 || step > width - 3 ? shine : dark);
     }
-    paint(layer, x, top, width, height, dark);
-    paint(layer, x + 3, top, width - 6, height, clear);
-    for (const { x: across, y: up, size, pace, phase } of bubbles.slice(0, 9)) {
-      const level = (up * height + time * pace) % (height - 8);
-      paintBubble(layer, x + 4 + across * (width - 14) + Math.round(Math.sin(time + phase)), bottom - 16 - level, size, shine);
-    }
-    const float = Math.round(Math.sin(time * 0.8 + offset) * 3);
-    const isBunny = guest === 'bunny';
-    const marks = isBunny ? BUNNY : SLIME;
-    const guestTop = top + (height - marks.length * 2) / 2 + float;
-    // The cables that keep the bunny connected come up from the base and sway with it.
-    if (isBunny) {
-      const from = guestTop + 36;
-      const length = bottom - 10 - from;
-      for (const side of [-1, 1]) {
-        for (let step = 0; step < length; step += 1) {
-          paint(layer, middle + offset + side * (3 + Math.sin(step / length * Math.PI) * 7 + Math.sin(time * 0.8 + step * 0.1) * 0.8), from + step, 1, 1, layer.wire);
-        }
-      }
-    }
-    paintMarks(layer, marks, middle + offset - 14, guestTop, 2, isBunny ? layer.wire : shine, isBlinking(time, offset) ? (isBunny ? layer.wire : shine) : isBunny ? shine : layer.wire);
-    paint(layer, x + 5, top + 5, 2, height - 24, shine);
-    paint(layer, x + 5, top + height - 16, 2, 4, shine);
-    paint(layer, x - 4, top - 8, width + 8, 8, layer.wire);
-    paint(layer, x + 6, top - 12, width - 12, 4, layer.wire);
+    paint(layer, x - 12, bottom - 2, width + 20, 2, clear);
+    const marks = SLIME.slice(0, SLIME.length - (Math.sin(time * 2.6) > 0.55 ? 1 : 0));
+    paintMarks(layer, marks, x + width / 2 - 14, bottom - 10 - marks.length * 2, 2, shine, (time + 1) % 4.7 < 0.2 ? shine : layer.wire);
   };
 
   const drawLiquid = (layer, time) => {
@@ -395,7 +359,7 @@
       for (let x = left; x < left + width; x += 1) put(x, wireAt(index, x, time), layer.wire);
     }
     if (layer.name === 'near') drawLiquid(layer, time);
-    else for (const tube of TUBES) drawTube(layer, tube, time);
+    else drawTube(layer, time);
     for (const { x, y, size, start, pace } of burst) paintBubble(layer, x + Math.sin((time - start) * 5 + pace) * 1.5, y - (time - start) * pace, size, layer.liquid[2]);
     for (const { wire, x, way } of bits) {
       for (let tail = 0; tail < 6; tail += 1) {

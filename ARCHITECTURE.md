@@ -48,7 +48,6 @@ GitHub Pages. Neither is controlled from this repository.
   hidden or the schedule is open, and shows one still picture with reduced
   motion. Its colors live in `css/home.css`, one set each for day, evening and
   night.
-- **The town tells fluffy_byte's story.** The tubes, the floating bunny and
-  Conejito, the slime, come from her character profile. Keep them when the
-  drawing changes.
+- **The town tells fluffy_byte's story.** The broken tube and Conejito, the
+  slime, come from her character profile. Keep them when the drawing changes.
 - **Dark ink goes on lilac.** White does not reach readable contrast there.

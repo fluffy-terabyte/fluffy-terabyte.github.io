@@ -4,7 +4,7 @@
 
 [Visit the site](https://fluffybyte.me) · [Run it locally](#run-it-locally) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
 
-![The fluffybyte.me page: a lilac and purple card over a pixel town of power lines, dark houses and laboratory tubes, with an animated avatar in a dashed ring, the name fluffy_byte in pixel letters, the next stream, a Twitch button, social links and a small pixel bunny girl](docs/screenshot.jpg)
+![The fluffybyte.me page: a lilac and purple card over a pixel town of power lines, houses and a small white slime, with an animated avatar in a dashed ring, the name fluffy_byte in pixel letters, the next stream, a Twitch button and social links](docs/screenshot.jpg)
 
 *The page is in Spanish and English. Code and documents are in English.*
 
