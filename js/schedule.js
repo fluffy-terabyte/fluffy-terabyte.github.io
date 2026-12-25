@@ -1,6 +1,6 @@
 // The stream calendar and the live status come from Twitch, so there is nothing to
 // update here each week. Two settings are ours:
-// The usual days, in Colombia time, shown as sprouts until Twitch has the stream.
+// The usual days, in Colombia time, shown with a sprout until Twitch has the stream.
 // day: 0 is Sunday, 1 is Monday, up to 6 for Saturday.
 const USUAL_DAYS = [
   { day: 2, time: '20:30' },
@@ -17,6 +17,9 @@ const schedule = (() => {
   const CALENDAR = 'https://api.twitch.tv/helix/schedule/icalendar?broadcaster_id=1509377990';
   // Twitch redirects this preview to a placeholder while the channel is offline.
   const LIVE_PREVIEW = 'https://static-cdn.jtvnw.net/previews-ttv/live_user_fluffy_byte-80x45.jpg';
+  const TIMEOUT = 8e3;
+  // Quick answers need no loading text.
+  const SLOW = 500;
   const MINUTE = 60e3;
   const HOUR = 60 * MINUTE;
   const DAY = 24 * HOUR;
@@ -57,6 +60,8 @@ const schedule = (() => {
   });
 
   let events = [];
+  let loaded = false;
+  let isSlow = false;
   let failed = false;
   let live = false;
 
@@ -155,6 +160,12 @@ const schedule = (() => {
   };
 
   const render = () => {
+    // A usual day shown now could be wrong a moment later, so nothing is said until Twitch answers.
+    if (!loaded) {
+      setText('stream-label', isSlow ? site.t('loading') : '');
+      days.replaceChildren(child('li', site.t('loading')));
+      return;
+    }
     const announced = planned();
     const habits = usual(announced);
     const next = announced.find(({ start }) => start > Date.now());
@@ -189,7 +200,7 @@ const schedule = (() => {
 
   const loadCalendar = async () => {
     try {
-      const response = await fetch(CALENDAR);
+      const response = await fetch(CALENDAR, { signal: AbortSignal.timeout(TIMEOUT) });
       if (!response.ok) throw new Error(response.status);
       events = parseCalendar(await response.text());
       failed = false;
@@ -199,7 +210,7 @@ const schedule = (() => {
   };
   const checkLive = async () => {
     try {
-      const { ok } = await fetch(LIVE_PREVIEW, { redirect: 'manual', cache: 'no-store' });
+      const { ok } = await fetch(LIVE_PREVIEW, { redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(TIMEOUT) });
       live = ok;
     } catch {
       live = false;
@@ -207,7 +218,11 @@ const schedule = (() => {
   };
 
   render();
-  const ready = Promise.all([loadCalendar(), checkLive()]).then(render);
+  setTimeout(() => { isSlow = true; if (!loaded) render(); }, SLOW);
+  const ready = Promise.all([loadCalendar(), checkLive()]).then(() => {
+    loaded = true;
+    render();
+  });
   setInterval(render, 30e3);
   setInterval(async () => {
     if (document.hidden) return;
