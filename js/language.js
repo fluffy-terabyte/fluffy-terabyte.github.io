@@ -105,15 +105,12 @@ const site = (() => {
   strings.es.avatar = avatar.alt;
 
   const base = (tag) => tag.toLowerCase().split('-')[0];
-  const detect = () => {
-    let saved = null;
-    try { saved = localStorage.getItem(STORAGE_KEY); } catch {}
-    if (saved in strings) return saved;
-    const preferred = navigator.languages.find((tag) => base(tag) in strings);
-    return preferred ? base(preferred) : 'en';
-  };
-
-  let language = detect();
+  // Spanish for everyone, whatever the browser prefers, until the visitor picks English.
+  let language = 'es';
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved in strings) language = saved;
+  } catch {}
 
   const api = {
     t(key, values = {}) {

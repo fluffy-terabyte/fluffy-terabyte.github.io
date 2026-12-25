@@ -14,7 +14,7 @@
 - **Check the week.** The schedule opens Monday to Sunday, in the visitor's own time zone or any other from the list. It comes from the Twitch calendar.
 - **Play with Fluffysita.** The mascot hops from edge to edge of the card, sits on its buttons and comes when someone presses an empty spot. She likes having her head petted, and gets angry when squished too often.
 - **Shake the wires.** The town behind the card changes with the hour of the visit. Presses, the mouse and Fluffysita's landings all reach it.
-- **Read it in Spanish or English.** The page follows the browser's language and remembers a change.
+- **Read it in Spanish or English.** The page opens in Spanish, and the switch to English is remembered.
 - **Follow along.** Discord, X, Instagram, YouTube and TikTok are one tap away.
 - **Lend a hand.** Ko-fi and Throne have their own buttons, apart from the social links.
 - **Keep it still.** Nothing moves for anyone whose device asks for reduced motion.
