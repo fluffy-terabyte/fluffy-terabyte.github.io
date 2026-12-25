@@ -11,7 +11,7 @@ One public page, one error page, and no build step.
 | `css/home.css` | Look of `index.html`, including brand colors |
 | `css/not-found.css` | Look of `404.html` |
 | `js/motion.js` | Follows the device's reduced motion setting |
-| `js/language.js` | The language switch, English text and everything the mascot says |
+| `js/language.js` | Language detection, the switch, English text and everything the mascot says |
 | `js/timezone.js` | Time zone list and the visitor's choice |
 | `js/schedule.js` | Twitch calendar, live check, usual days and days off |
 | `js/week.js` | Opens and closes the schedule dialog, also from `#horario` |
