@@ -4,6 +4,7 @@
   const WALK_SPEED = 130;
   const RUN_SPEED = 230;
   const FLY_SPEED = 260;
+  const JUMP_GRAVITY = 1300;
   const GRAVITY = 2600;
   const DIZZY_DROP = 260;
   const HOP_SPEED = 430;
@@ -49,10 +50,21 @@
     love: [160, [300, 300]],
     run: [83, [100, 100, 100, 100]],
     sad: [163, [500]],
+    sitAngry: [87, [150, 150]],
     sitBlink: [89, [150]],
     sitCry: [90, [300, 300, 300, 300]],
+    sitDizzy: [94, [250, 250]],
+    sitEat: [98, EAT],
+    sitHappy: [112, [350, 350]],
     sitIdle: [114, [500, 500]],
+    sitLookLeft: [116, [500]],
+    sitLookRight: [117, [500]],
+    sitLove: [118, [300, 300]],
+    sitSad: [121, [500]],
     sitSleep: [122, [700, 700]],
+    sitTalk: [124, [150, 150]],
+    sitWave: [126, [200, 200]],
+    sitYawn: [128, [500, 500]],
     talk: [166, [150, 150]],
     walk: [172, [100, 100, 100, 100]],
     wave: [168, [200, 200]],
@@ -66,6 +78,7 @@
   const bubble = document.getElementById('bubble');
   const week = document.getElementById('week');
   const ground = document.getElementById('ground');
+  const detail = document.getElementById('stream-detail');
   const wordmark = ground.querySelector('.wordmark');
   const isStill = () => root.classList.contains('still');
   const between = (low, high) => low + Math.random() * (high - low);
@@ -81,15 +94,20 @@
   let facing = 1;
   let size = 0;
   let cardWidth = 0;
-  // From top to bottom: the grass, the Twitch row, the support row and the footer.
+  // From top to bottom: the header, the Twitch row, the support row and the footer.
   let floors = [];
   let floor = null;
   let nameBottom = 0;
+  // The room between the name and the card's edge.
+  let margin = 0;
   // idle, react, walk, held, fall or fly
   let mode = 'idle';
   const isMoving = () => mode === 'walk' || mode === 'fall' || mode === 'fly' || mode === 'held';
   let target = null;
   let animation = 'idle';
+  // Down on the card she sits on the edge, with the same animations drawn seated.
+  let seated = false;
+  let sprite = 'idle';
   let frame = 0;
   let frameTime = 0;
   let loopsLeft = Infinity;
@@ -97,6 +115,7 @@
   let lastActivity = performance.now();
   let nextBlink = 0;
   let nextPastime = 0;
+  let nextFollow = 0;
   let pointer = { x: 0, time: -Infinity };
   let squishes = 0;
   let lastSquish = -Infinity;
@@ -124,27 +143,44 @@
       return { y: (element === ground ? box.bottom : box.top) - corner.top, left, right, min, max, stops };
     });
     floor = floors[current];
-    nameBottom = wordmark.getBoundingClientRect().bottom - corner.top;
-    bubble.style.maxWidth = `${cardWidth / 2 - size * 0.3 - 36}px`;
+    const name = wordmark.getBoundingClientRect();
+    nameBottom = name.bottom - corner.top;
+    margin = name.left - corner.left;
   };
 
   const draw = () => {
-    const index = ANIMATIONS[animation][0] + frame;
+    const index = ANIMATIONS[sprite][0] + frame;
     mascot.style.backgroundPosition = `${-(index % COLUMNS) * size}px ${-Math.floor(index / COLUMNS) * size}px`;
     // Standing sprites leave one empty row under the feet.
-    const sink = animation.startsWith('sit') ? 0 : size / CELL;
+    const sink = sprite.startsWith('sit') ? 0 : size / CELL;
     const squish = !isStill() && performance.now() - lastSquish < 140 ? ' scale(1.15, .75)' : '';
     mascot.style.transform = `translate(${Math.round(x - size / 2)}px, ${Math.round(y - size + sink)}px) scaleX(${facing})${squish}`;
     if (bubble.hidden) return;
-    // Beside her, on the roomier side, and never over the name.
-    const left = x > cardWidth / 2 ? x - size * 0.3 - bubbleSize.width - 4 : x + size * 0.3 + 4;
-    const top = Math.max(y - size * 0.55 - bubbleSize.height / 2, nameBottom + 4);
+    const { width, height } = bubbleSize;
+    const onRight = x > cardWidth / 2;
+    let left;
+    let top;
+    if (isAbove()) {
+      // Over her head, in the empty column next to the name.
+      left = Math.min(Math.max(x - width / 2, onRight ? cardWidth - margin + 4 : 8), onRight ? cardWidth - width - 8 : margin - width - 4);
+      top = y - size * 0.88 - height;
+    } else {
+      // Beside her, on the roomier side, and never over the name.
+      left = onRight ? x - size * 0.3 - width - 4 : x + size * 0.3 + 4;
+      top = Math.max(isGrounded() ? y - height - 6 : y - size * 0.55 - height / 2, nameBottom + 4);
+    }
     bubble.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
   };
+
+  const isGrounded = () => floor === floors[0];
+  // Small screens have no room next to the name.
+  const isAbove = () => isGrounded() && margin > 110 && (x < margin || x > cardWidth - margin);
 
   const play = (name, { loops = Infinity, then = null } = {}) => {
     if (name !== animation || loops !== Infinity) { frame = 0; frameTime = 0; }
     animation = name;
+    const seat = `sit${name[0].toUpperCase()}${name.slice(1)}`;
+    sprite = seated && seat in ANIMATIONS ? seat : name;
     loopsLeft = loops;
     onEnd = then;
   };
@@ -158,6 +194,7 @@
     clearTimeout(bubbleTimer);
     bubble.textContent = lines[index % lines.length];
     bubble.hidden = false;
+    bubble.style.maxWidth = `${isAbove() ? margin - 40 : cardWidth / 2 - size * 0.3 - 12}px`;
     // Wrapped text leaves the box at its maximum width, so it shrinks to the longest line.
     bubble.style.width = '';
     const text = document.createRange();
@@ -169,18 +206,28 @@
   };
 
   const isAngry = () => squishes >= ANGRY;
+  const covers = (element) => {
+    const corner = card.getBoundingClientRect();
+    const box = element.getBoundingClientRect();
+    const middle = corner.left + x;
+    const feet = corner.top + y;
+    return box.right > middle - size * 0.3 && box.left < middle + size * 0.3
+      && box.bottom > feet - size * 0.85 && box.top < feet - 1;
+  };
   const within = (value) => Math.min(Math.max(value, floor.min), floor.max);
-  const isGrounded = () => floor === floors[0];
   // Where she covers little or no text, so that is where she pauses.
-  const isAside = () => floor.stops.some((stop) => Math.abs(x - stop) < 2);
+  const isAtStop = () => floor.stops.some((stop) => Math.abs(x - stop) < 2);
+  // A long stream title can reach her place over the Twitch row.
+  const isAside = () => isAtStop() && !(floor === floors[1] && covers(detail));
   const isRight = () => x > (floor.left + floor.right) / 2;
   const otherSide = () => (isRight() ? floor.stops[0] : floor.stops.at(-1));
   const rest = () => {
     mode = 'idle';
     facing = 1;
+    seated = !isGrounded() && isAside();
     play(isAngry() ? 'angry' : 'idle');
     nextBlink = performance.now() + between(2000, 5000);
-    nextPastime = performance.now() + (isAside() ? between(900, 2500) : between(300, 900));
+    nextPastime = performance.now() + (isAside() ? between(1500, 3200) : between(300, 900));
   };
   const react = (name, loops, then = rest) => {
     mode = 'react';
@@ -191,6 +238,7 @@
 
   const drop = (throwX = 0, throwY = 0) => {
     mode = 'fall';
+    seated = false;
     speedX = throwX;
     speedY = throwY;
     gravity = GRAVITY;
@@ -202,6 +250,7 @@
   const flyTo = (toX, then = null, to = floor) => {
     mode = 'fly';
     facing = 1;
+    seated = false;
     // The floors are measured again when the card changes size, so this keeps the position in the list.
     target = { x: toX, floor: floors.indexOf(to), from: { x, y }, flown: 0, then };
     mascot.classList.add('airborne');
@@ -210,6 +259,7 @@
   };
   const walkTo = (toX, then, hurry = false) => {
     mode = 'walk';
+    seated = false;
     target = { x: toX, then, speed: hurry ? RUN_SPEED : WALK_SPEED };
     facing = toX < x ? -1 : 1;
     play(hurry ? 'run' : 'walk');
@@ -221,8 +271,14 @@
     mascot.classList.toggle('perched', !isGrounded());
     mascot.classList.remove('airborne');
   };
+  // Her landings shake the wires.
+  const shake = (force) => {
+    const corner = card.getBoundingClientRect();
+    wired.ripple(corner.left + x, corner.top + y, force);
+  };
   const land = (on) => {
     standOn(on);
+    shake(0.1);
     const side = facing;
     const dizzy = shakes >= SHAKES || y - fallStart > DIZZY_DROP;
     shakes = 0;
@@ -247,7 +303,6 @@
     const across = between(0.35, 0.9) * (floor.max - floor.min);
     walkTo(within(isRight() ? x - across : x + across), Math.random() < 0.5 ? gesture : rest);
   };
-  const dash = () => walkTo(otherSide(), rest, true);
   const glide = () => flyTo(otherSide(), rest);
   const hop = (times, push) => {
     target = { then: () => (times > 1 ? hop(times - 1, push) : rest()) };
@@ -261,25 +316,65 @@
     react('land', 1, () => hop(3, push));
     facing = Math.sign(push);
   };
+  const leapTo = (to, toX, then) => {
+    const side = Math.abs(toX - x) > 4 ? Math.sign(toX - x) : facing;
+    seated = false;
+    react('land', 1, () => {
+      // High enough to clear the edge she lands on.
+      const rise = Math.max(y - to.y, 0) + size * 0.3;
+      const time = Math.sqrt(2 * rise / JUMP_GRAVITY) + Math.sqrt(2 * (rise + to.y - y) / JUMP_GRAVITY);
+      target = { then, floor: floors.indexOf(to) };
+      drop((toX - x) / time, -Math.sqrt(2 * rise * JUMP_GRAVITY));
+      gravity = JUMP_GRAVITY;
+      facing = side;
+      mascot.classList.add('airborne');
+      play('jump');
+    });
+    facing = side;
+  };
+  // She walks until the landing is close, so every jump is short.
+  const jumpTo = (to, toX, then = rest) => {
+    const reach = size * 0.9;
+    const from = within(Math.min(Math.max(x, toX - reach), toX + reach));
+    if (Math.abs(from - x) < 2) leapTo(to, toX, then);
+    else walkTo(from, () => leapTo(to, toX, then));
+  };
+  // She goes down edge by edge to the footer and comes back up the same way.
+  let way = 1;
   const visit = () => {
-    const [grass, ...rest] = floors;
-    const to = pick(isGrounded() ? rest : [grass, grass, ...rest.filter((one) => one !== floor)]);
-    flyTo(pick(to.stops), null, to);
+    const at = floors.indexOf(floor);
+    if (!floors[at + way]) way *= -1;
+    const to = floors[at + way];
+    jumpTo(to, pick(to.stops));
+  };
+  const greet = () => react('happy', 3);
+  // She goes where the visitor pressed.
+  const come = ({ clientX, clientY }) => {
+    if (isStill() || isAngry() || mode === 'held' || mode === 'fall' || mode === 'fly') return;
+    lastActivity = performance.now();
+    const corner = card.getBoundingClientRect();
+    const to = floors.find((one) => one.y >= clientY - corner.top) ?? floors.at(-1);
+    const toX = Math.min(Math.max(clientX - corner.left, to.min), to.max);
+    hush();
+    if (to === floor) walkTo(toX, greet, true);
+    else if (Math.abs(floors.indexOf(to) - floors.indexOf(floor)) === 1) jumpTo(to, toX, greet);
+    else flyTo(toX, greet, to);
   };
   const chatter = () => chat(Math.random() < 0.5 ? schedule.line : 'sayIdle');
   // Repeated entries come up more often.
-  const MOVES = [visit, visit, visit, wander, wander, skip, dash, glide];
+  const MOVES = [visit, visit, visit, wander, skip, glide];
   const PAUSES = [gesture, gesture, chatter];
   let moved = false;
   let sinceVisit = 0;
   const live = () => {
-    if (!isAside()) { walkTo(pick(floor.stops), rest); return; }
+    if (!isAtStop()) { walkTo(pick(floor.stops), rest); return; }
+    if (!isAside()) { visit(); return; }
     // She never pauses twice in a row.
-    moved = !moved || Math.random() < 0.5;
-    // Her bubble would cover the buttons down there, so she only chats on the grass.
+    moved = !moved || Math.random() < 0.4;
+    // Her bubble would cover the buttons down there, so she only chats on the header.
     if (moved) {
-      // Chance alone could keep her on the grass for a long time.
-      const move = sinceVisit > 2 ? visit : pick(MOVES);
+      // Chance alone could keep her on the header for a long time.
+      const move = sinceVisit > 1 || !isGrounded() ? visit : pick(MOVES);
       sinceVisit = move === visit ? 0 : sinceVisit + 1;
       move();
     } else if (isGrounded()) pick(PAUSES)();
@@ -308,6 +403,13 @@
       return;
     }
     if (quiet > SIT_AFTER) { play('yawn', { loops: 1, then: () => play('sitIdle') }); return; }
+    // On the header she crosses to the side where the mouse is.
+    const isNear = now - pointer.time < 1500;
+    if (isNear && now > nextFollow && isGrounded() && isAside() && Math.abs(pointer.x - x) > cardWidth * 0.6) {
+      nextFollow = now + 6000;
+      walkTo(otherSide(), greet);
+      return;
+    }
     if (now > nextPastime) { live(); return; }
     if (animation === 'blink') return;
     if (now > nextBlink) {
@@ -336,8 +438,10 @@
       speedY += gravity * seconds;
       y += speedY * seconds;
       x += speedX * seconds;
-      if (clampX(x) !== x) { x = clampX(x); speedX *= -0.5; facing *= -1; }
-      const reached = floors.find((one) => before <= one.y && y >= one.y && x >= one.left && x <= one.right);
+      if (target?.floor === undefined && clampX(x) !== x) { x = clampX(x); speedX *= -0.5; facing *= -1; }
+      const reached = target?.floor === undefined
+        ? floors.find((one) => before <= one.y && y >= one.y && x >= one.left && x <= one.right)
+        : y >= floors[target.floor].y && floors[target.floor];
       if (reached && speedY > 0) land(reached);
       else if (y > floors.at(-1).y) land(floors.at(-1));
     } else if (mode === 'fly') {
@@ -362,7 +466,7 @@
     } else if (mode === 'idle') updateIdle(now);
 
     frameTime += seconds * 1000;
-    const durations = ANIMATIONS[animation][1];
+    const durations = ANIMATIONS[sprite][1];
     if (frameTime < durations[frame]) return;
     frameTime = 0;
     frame += 1;
@@ -409,6 +513,7 @@
     else if (squishes >= CRIES) { react('sitCry', 4); say('sayCry', 4000); }
     else if (squishes === LEAVES && !isStill()) { react('angry', 4, storm); say('sayLeave', 2200); }
     else { react('angry', 8); say('sayAngry', 2200); }
+    if (isAngry()) shake(0.2);
   };
 
   const isOnHead = ({ clientX, clientY }) => {
@@ -451,14 +556,6 @@
     if (!grab) followStroke(event);
   });
 
-  const covers = (element) => {
-    const corner = card.getBoundingClientRect();
-    const box = element.getBoundingClientRect();
-    const middle = corner.left + x;
-    const feet = corner.top + y;
-    return box.right > middle - size * 0.3 && box.left < middle + size * 0.3
-      && box.bottom > feet - size * 0.85 && box.top < feet - 1;
-  };
   // Whoever goes for a link behind her gets a clear view of it.
   const stepAside = (link) => {
     if (isStill() || isGrounded() || grab || isMoving() && mode !== 'walk' || !covers(link)) return;
@@ -501,6 +598,7 @@
     if (!dragged) {
       dragged = true;
       mode = 'held';
+      seated = false;
       target = null;
       facing = 1;
       hush();
@@ -559,10 +657,12 @@
     return Math.abs(clientX - corner.left - x) < size * 0.3 && above > 0 && above < size * 0.85;
   };
   card.addEventListener('pointerdown', (event) => { if (event.pointerType === 'mouse' && isForHer(event)) press(event); });
-  card.addEventListener('click', (event) => {
-    if (!isForHer(event)) return;
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('a, button, dialog')) return;
     if (dragged || skipClick) dragged = skipClick = false;
-    else squish();
+    else if (isForHer(event)) squish();
+    // Selecting text is not calling her.
+    else if (getSelection().isCollapsed) come(event);
   });
 
   const showMood = ({ currentTarget }) => {

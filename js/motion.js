@@ -4,6 +4,10 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   root.classList.add('js');
   root.classList.toggle('still', reduced.matches);
+  // The town follows the visitor's clock.
+  const hour = new Date().getHours();
+  if (hour < 6 || hour >= 19) root.classList.add('night');
+  else if (hour < 8 || hour >= 17) root.classList.add('evening');
 
   document.addEventListener('DOMContentLoaded', () => {
     const avatar = document.getElementById('avatar');

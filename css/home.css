@@ -1,7 +1,24 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --sky: #e2bbf1;
-  --dusk: #bc90d0;
+  /* The town behind the card: its sky, its wires, the stains of its shadows and its windows. */
+  --far-1: #b283ca;
+  --far-2: #bd92d1;
+  --far-3: #c9a3da;
+  --far-wire: #2c1236;
+  --shade-1: #5b2f6c;
+  --shade-2: #6e3c80;
+  --shade-3: #83509a;
+  --lamp: #bd92d1;
+  --liquid-1: #83509a;
+  --liquid-2: #a472b7;
+  --liquid-3: #ecd0f7;
+  /* The liquid in the header. */
+  --near-1: #dfb6ef;
+  --near-2: #e5c0f3;
+  --near-3: #ebcbf6;
+  --near-wire: #cf9fe2;
+  --near-bubble: #f6e4fc;
   --soil: #472055;
   --deep: #2c1236;
   --turned: #6e3c80;
@@ -14,10 +31,15 @@
   --gutter: 1.5rem;
   --corner: 1.5rem;
 }
+:root.evening { --far-1: #75438a; --far-2: #834f98; --far-3: #925ea7; --far-wire: #1c0a22; --shade-1: #34163f; --shade-2: #472055; --shade-3: #5b2f6c; --lamp: #ffa063; }
+:root.night { --far-1: #2c1236; --far-2: #371742; --far-3: #44204f; --far-wire: #0f0413; --shade-1: #1c0a22; --shade-2: #280f31; --shade-3: #3b1a47; --lamp: #dcc0e7; --liquid-1: #6e3c80; --liquid-2: #83509a; }
 html { scrollbar-color: var(--turned) var(--deep); -webkit-text-size-adjust: none; text-size-adjust: none; overflow-x: clip; }
 body {
   min-width: 320px;
-  background: var(--dusk) url(../img/clouds.svg) 50% 1rem / calc(360 * var(--px)) auto repeat-x;
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--far-2);
   color: var(--cream);
   font: 500 1rem / 1.5 ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
   text-align: center;
@@ -41,14 +63,12 @@ ul, ol { list-style: none; }
   overflow: hidden;
   overflow: clip;
 }
-/* Hangs from the schedule, so the ground behind the card always lines up with its grass. */
-.scene { position: absolute; top: 0; left: 50%; z-index: -1; width: 100vw; height: 300vh; translate: -50%; background: var(--deep); }
-.scene::before, .garden::before { content: ""; position: absolute; inset: calc(-2 * var(--px)) 0 auto; height: calc(4 * var(--px)); background: url(../img/grass.svg) 50% 0 / calc(40 * var(--px)) 100% repeat-x; image-rendering: pixelated; }
+.wired { position: absolute; top: 0; left: 0; z-index: -1; image-rendering: pixelated; pointer-events: none; }
 
 /* Sideways rubs reach the script, so a finger can pet her anywhere on the card. */
 .card { touch-action: pan-y pinch-zoom; position: relative; width: 37.5rem; max-width: 100%; border-radius: var(--corner); background: var(--soil); box-shadow: 0 .5rem 2rem rgba(35, 14, 42, .25); }
 
-.sky { position: relative; border-radius: var(--corner) var(--corner) 0 0; background: var(--sky); color: var(--ink); }
+.sky { position: relative; z-index: 0; overflow: hidden; overflow: clip; border-radius: var(--corner) var(--corner) 0 0; background: var(--sky); color: var(--ink); }
 #language { position: absolute; top: .5rem; right: .75rem; }
 header { padding: 1rem var(--gutter) 1.5rem; }
 .avatar { display: block; width: 10rem; height: 10rem; margin: 0 auto .5rem; padding: 3px; border: 8px dashed var(--turned); border-radius: 50%; }
@@ -57,10 +77,9 @@ header { padding: 1rem var(--gutter) 1.5rem; }
 .tagline > * { display: block; }
 .quiet { min-height: 2.75rem; padding: 0 .5rem; font-size: .9375rem; text-decoration: underline; text-underline-offset: .2em; }
 
-.garden { position: relative; padding: 0 var(--gutter); }
-.garden::before { z-index: 1; }
+.board { padding: 0 var(--gutter); }
 .stream { padding-top: 1.25rem; }
-.js .stream { display: flex; flex-direction: column; justify-content: center; min-height: 6.625rem; }
+.js .stream { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 6.75rem; }
 h2 { font-size: 2rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
 .stream-label { font-weight: 700; color: var(--carrot); }
 #stream-detail { margin-top: .125rem; text-wrap: balance; }
