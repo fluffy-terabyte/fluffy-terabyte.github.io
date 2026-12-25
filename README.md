@@ -11,7 +11,7 @@
 ## What visitors can do
 
 - **Watch the stream.** The next stream comes first, on a calendar sheet, with the Twitch button below. Both change while the channel is live.
-- **Check the week.** The schedule opens Monday to Sunday, in the visitor's own time zone or any other from the list. It comes from the Twitch calendar.
+- **Check the week.** The calendar sheet opens the schedule, Monday to Sunday, in the visitor's own time zone or any other from the list. It comes from the Twitch calendar.
 - **Shake the wires.** The town behind the card changes with the hour of the visit. Presses and the mouse reach it.
 - **Read it in Spanish or English.** The page follows the browser's language and remembers a change.
 - **Follow along.** Discord, X, Instagram, YouTube and TikTok are one tap away.
@@ -43,7 +43,7 @@ Open <http://localhost:8000>.
 
 ## Keep the schedule right
 
-Streams come from the Twitch calendar on their own. Two lists at the top of [`js/schedule.js`](js/schedule.js) are edited by hand: `USUAL_DAYS`, the days shown as unconfirmed until Twitch has them, and `DAYS_OFF`, the dates without a stream.
+Streams come from the Twitch calendar on their own. Two lists at the top of [`js/schedule.js`](js/schedule.js) are edited by hand: `USUAL_DAYS`, the days shown as unconfirmed when Twitch has no stream ahead, and `DAYS_OFF`, the dates without a stream.
 
 ## Publish
 
