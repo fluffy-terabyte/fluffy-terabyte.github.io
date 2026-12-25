@@ -3,5 +3,5 @@
   const address = ['collab', 'fluffybyte.me'].join('@');
   const link = document.getElementById('email');
   link.href = `mailto:${address}`;
-  link.querySelector('span').textContent = address;
+  link.lastElementChild.textContent = address;
 })();
