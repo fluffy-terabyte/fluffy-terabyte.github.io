@@ -657,7 +657,8 @@
     return Math.abs(clientX - corner.left - x) < size * 0.3 && above > 0 && above < size * 0.85;
   };
   card.addEventListener('pointerdown', (event) => { if (event.pointerType === 'mouse' && isForHer(event)) press(event); });
-  document.addEventListener('click', (event) => {
+  // Safari on the iPhone only sends presses on empty places to elements inside the body.
+  card.parentElement.addEventListener('click', (event) => {
     if (event.target.closest('a, button, dialog')) return;
     if (dragged || skipClick) dragged = skipClick = false;
     else if (isForHer(event)) squish();
