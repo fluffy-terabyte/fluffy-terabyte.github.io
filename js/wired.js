@@ -438,7 +438,8 @@ const wired = (() => {
   let timer = 0;
   const run = () => {
     clearTimeout(timer);
-    if (document.hidden || dialog?.open) return;
+    // The browser can show the tab before the first measure.
+    if (!layers[0].image || document.hidden || dialog?.open) return;
     const time = clock();
     if (!isStill()) update(time);
     for (const layer of layers) drawLayer(layer, time);
