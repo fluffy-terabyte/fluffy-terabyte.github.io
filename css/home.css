@@ -52,9 +52,8 @@ svg { fill: currentColor; }
 ul, ol { list-style: none; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
-/* Its ring falls on the dark card, not on the button. */
-.twitch:focus-visible { outline-color: var(--cream); }
-.open-week:focus-visible { outline-offset: -6px; }
+/* Their rings fall on the dark card, not on the button. */
+:is(.twitch, .open-week):focus-visible { outline-color: var(--cream); }
 .hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .world {
@@ -85,18 +84,18 @@ header { padding: 1rem var(--gutter) 1.5rem; }
 h2 { font-size: 1.875rem; font-weight: 700; line-height: 1.2; }
 .stream { padding-top: 1.25rem; }
 .stream noscript a { text-decoration: underline; }
-/* A sheet of a calendar, held by two rings: the wait on its strip, then the day, the hour and the way to the whole week. */
-.next-stream { position: relative; display: grid; grid-template-columns: auto 1fr auto; color: var(--ink); text-align: left; }
+/* A sheet of a calendar, held by two rings: the wait on its strip, then the day and the hour. */
+.next-stream { position: relative; display: grid; grid-template-columns: auto 1fr; color: var(--ink); text-align: left; }
 .next-stream::before, .next-stream::after { content: ""; position: absolute; top: -.375rem; width: .5rem; height: 1rem; border-radius: .25rem; background: var(--sky); box-shadow: 0 0 0 2px var(--soil); }
 .next-stream::before { left: 2.5rem; }
 .next-stream::after { right: 2.5rem; }
-html:not(.js) :is(.next-stream, .open-week) { display: none; }
+html:not(.js) .next-stream { display: none; }
 .stream-label { grid-column: 1 / -1; display: grid; place-content: center; min-height: 2.25rem; padding: .25rem 3.75rem; border-radius: .75rem .75rem 0 0; background: var(--turned); color: var(--cream); font-weight: 700; line-height: 1.25; text-align: center; text-wrap: balance; }
 .leaf, .next-stream div { display: grid; align-content: center; background: var(--near-3); }
 .leaf { width: 6.5rem; border-radius: 0 0 0 .75rem; padding: .625rem 0; border-right: 3px dashed var(--near-wire); text-align: center; font-weight: 700; line-height: 1.2; }
 .leaf > * { display: block; min-height: 1.2em; }
 .leaf b { font-size: 2.25rem; font-weight: 700; line-height: 1; min-height: 1em; font-variant-numeric: tabular-nums; }
-.next-stream div { padding: .625rem 1.125rem; }
+.next-stream div { padding: .625rem 2.5rem .625rem 1.125rem; border-radius: 0 0 .75rem; }
 #stream-detail { font-size: .9375rem; line-height: 1.35; text-wrap: balance; }
 .next-stream.live .stream-label { background: var(--carrot); color: var(--ink); }
 
@@ -104,8 +103,9 @@ html:not(.js) :is(.next-stream, .open-week) { display: none; }
 .twitch { gap: .75rem; min-height: 3.5rem; margin-top: .5rem; background: var(--sky); color: var(--ink); font-size: 1.25rem; }
 .twitch svg { width: 2rem; }
 .twitch.live { background: var(--carrot); }
-.open-week { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; align-self: stretch; width: 7.25rem; border-radius: 0 0 .75rem 0; background: var(--turned); color: var(--cream); font-size: .9375rem; font-weight: 700; line-height: 1.2; }
-.open-week svg { width: 1.75rem; height: 1.75rem; }
+/* The whole sheet opens the week. Its folded corner says there is more behind. */
+.open-week { position: absolute; inset: 0; overflow: hidden; border-radius: .75rem; }
+.open-week::after { content: ""; position: absolute; right: 0; bottom: 0; width: 2.25rem; height: 2.25rem; border-radius: .5rem 0 0; background: linear-gradient(135deg, var(--cream) 49%, var(--turned) 51%); box-shadow: -2px -2px 6px rgba(35, 14, 42, .22); transform-origin: 100% 100%; transition: scale .2s cubic-bezier(.2, .8, .2, 1); }
 /* Close inside a group, open between groups. */
 nav { margin-top: 1.25rem; }
 .twitch + nav { margin-top: 1.625rem; }
@@ -149,11 +149,12 @@ footer a { display: grid; place-items: center; min-height: 3rem; }
   footer a:hover { color: var(--turned); }
   .quiet:hover { text-decoration: underline 3px; }
   .twitch:hover { background: var(--cream); }
-  .open-week:hover { background: var(--deep); }
+  .open-week:hover::after { scale: 1.35; }
   .links a:hover, .email:hover { color: var(--carrot); }
   .support a:hover { background: var(--sky); color: var(--ink); }
 }
-.twitch:active, nav a:active, .email:active, .quiet:active, .close:active, .open-week:active > * { scale: .97; }
+.twitch:active, nav a:active, .email:active, .quiet:active, .close:active { scale: .97; }
+.open-week:active::after { scale: 1.2; }
 
 /* Short laptop windows. */
 @media (min-width: 40rem) and (max-height: 56.5rem) {
@@ -185,13 +186,11 @@ footer a { display: grid; place-items: center; min-height: 3rem; }
   header { padding-block: .75rem 1.125rem; }
   .wordmark { width: calc(68 * 3px); }
   .stream { padding-top: 1rem; }
-  .leaf { width: 5.25rem; border-radius: 0; }
+  .leaf { width: 5.25rem; }
   .stream-label { padding-inline: 1.75rem; font-size: clamp(.875rem, 4.1vw, 1rem); }
   .next-stream::before { left: .875rem; }
   .next-stream::after { right: .875rem; }
-  .next-stream div { padding: .625rem .875rem; }
-  .open-week { grid-column: 1 / -1; flex-direction: row; gap: .5rem; width: auto; min-height: 2.75rem; border-radius: 0 0 .75rem .75rem; font-size: 1rem; }
-  .open-week svg { width: 1.375rem; height: 1.375rem; }
+  .next-stream div { padding: .625rem 2rem .625rem .875rem; }
   h2 { font-size: clamp(1.375rem, 7vw, 1.75rem); }
   .links a { font-size: clamp(.6875rem, 3.4vw, .9375rem); }
   .support { gap: .5rem; }
@@ -199,12 +198,18 @@ footer a { display: grid; place-items: center; min-height: 3rem; }
   .support svg { width: 1.25rem; height: 1.25rem; }
 }
 @media (max-width: 22rem) {
+  .leaf { width: 4.5rem; }
   .support svg { display: none; }
   .stream-label { padding-inline: 1.375rem; font-size: .8125rem; }
   .next-stream::before { left: .5rem; }
   .next-stream::after { right: .5rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  @media (hover: none) {
+    /* No pointer to find the corner with, so it lifts once. */
+    .open-week::after { animation: lift .9s 1.5s cubic-bezier(.2, .8, .2, 1); }
+    @keyframes lift { 40% { scale: 1.35; } }
+  }
   .week[open] { animation: open-week .2s cubic-bezier(.2, .8, .2, 1); }
   @keyframes open-week { from { opacity: 0; translate: 0 1rem; } }
 }
