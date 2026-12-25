@@ -19,7 +19,7 @@ matters, and measure again. Then confirm:
 
 - Every control does what it says, and every link opens the right profile.
 - Text contrast is at least 4.5:1 and touch targets are at least 44 px.
-- The page works with a keyboard, at 375 px wide and with motion paused.
+- The page works with a keyboard, at 375 px wide and with reduced motion.
 - Title, description, share image and structured data still agree.
 
 ## Commits

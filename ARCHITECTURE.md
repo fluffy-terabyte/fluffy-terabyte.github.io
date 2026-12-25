@@ -6,14 +6,18 @@ One public page, one error page, and no build step.
 
 | Owner | Boundary |
 | --- | --- |
-| `index.html` | Visible text, links, metadata and structured data |
+| `index.html` | Links, metadata, structured data and the Spanish text |
 | `404.html` | Page shown for unknown addresses |
 | `css/home.css` | Look of `index.html`, including brand colors |
 | `css/not-found.css` | Look of `404.html` |
-| `js/motion.js` | Animation preference and the pause button |
+| `js/motion.js` | Follows the device's reduced motion setting |
+| `js/language.js` | Language detection, the switch, English text and everything the mascot says |
+| `js/timezone.js` | Time zone list and the visitor's choice |
+| `js/schedule.js` | Twitch calendar, live check, usual days and days off |
+| `js/week.js` | Opens and closes the schedule dialog, also from `#horario` |
+| `js/mascot.js` | Movement, moods and touch of Fluffysita, the mascot |
 | `js/email.js` | Contact address, built in the browser |
-| `fonts/` | Unmodified Latin font files and their licenses |
-| `img/` | Avatar, backgrounds, icons and the share image |
+| `img/` | Avatar, mascot sprite sheet, garden art, icons and the share image |
 | `tests/` | Checks on the files that get published |
 | `docs/` | Screenshot shown in the README |
 | `_config.yml` | Keeps documents and tests out of the published site |
@@ -26,10 +30,18 @@ GitHub Pages. Neither is controlled from this repository.
 
 ## Constraints
 
-- **Links work without JavaScript.** Only the email link and the pause button
-  need it.
+- **Links work without JavaScript.** The usual hours show as plain text. The
+  email link, the schedule dialog and the mascot need it.
 - **`motion.js` loads in the head without `defer`.** It sets the `still` class
   before the first paint. CSS and the avatar react to that class.
-- **Each animated image has a `-still` twin.** Pausing swaps the file. Change
-  both when the artwork changes.
+- **The avatar has a `-still` twin.** Reduced motion swaps the file. Change both
+  when the artwork changes.
+- **Scripts share globals in order.** `language.js` defines `site`,
+  `timezone.js` defines `timezone` and `schedule.js` defines `schedule`. Later
+  scripts read them, so keep the order in `index.html`.
+- **Twitch owns the schedule.** The page reads the public calendar and the live
+  preview image, with no key. A cancelled week of a repeating stream is not in
+  the calendar, so its date goes in `DAYS_OFF`.
+- **The mascot never blocks a link.** Off the grass, presses go through her, and
+  she flies away from a link the visitor reaches for.
 - **Dark ink goes on lilac.** White does not reach readable contrast there.

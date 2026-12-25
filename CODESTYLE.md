@@ -1,7 +1,8 @@
 # Code style
 
-- Write identifiers, comments and file names in English. Keep visible text,
-  `alt` and `aria-label` in Spanish.
+- Write identifiers, comments and file names in English. In HTML, keep visible
+  text, `alt` and `aria-label` in Spanish. Their English goes in
+  `js/language.js`.
 - Use two-space indentation, single quotes in JavaScript and double quotes in
   HTML attributes. Use lowercase, hyphenated file and class names.
 - Give each file one responsibility. Add a file when it has working content,

@@ -1,19 +1,22 @@
 # fluffybyte.me
 
-**The links page of fluffy_byte, a Colombian VTuber and electronic bunny who streams on Twitch.**
+**The links page of fluffy_byte, a VTuber and electronic bunny who streams on Twitch.**
 
 [Visit the site](https://fluffybyte.me) · [Run it locally](#run-it-locally) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
 
-![The fluffybyte.me page: an avatar with black hair and purple eyes over a lilac pixel skyline, the name fluffy_byte in pixel letters, a large Twitch button and a row of social links](docs/screenshot.jpg)
+![The fluffybyte.me page: a lilac and purple card over a pixel garden, with an animated avatar in a dashed ring, the name fluffy_byte in pixel letters, the next stream, a Twitch button, social links and a small pixel bunny girl on the grass](docs/screenshot.jpg)
 
-*The page is in Spanish, like the streams. Code and documents are in English.*
+*The page is in Spanish and English. Code and documents are in English.*
 
 ## What visitors can do
 
-- **Watch the stream.** The Twitch button comes first, next to the weekly schedule.
-- **Follow along.** Discord, TikTok, YouTube, Instagram and X are one tap away.
-- **Lend a hand.** Ko-fi and Throne have their own section, apart from the social links.
-- **Stop the motion.** A button pauses every animation, and the page remembers the choice. It starts paused for anyone whose device asks for reduced motion.
+- **Watch the stream.** The next stream and the Twitch button come first. The button changes while the channel is live.
+- **Check the week.** The schedule opens Monday to Sunday, in the visitor's own time zone or any other from the list. It comes from the Twitch calendar.
+- **Play with Fluffysita.** The mascot walks, hops and flies around the card. She likes having her head petted, and gets angry when squished too often.
+- **Read it in Spanish or English.** The page follows the browser's language and remembers a change.
+- **Follow along.** Discord, X, Instagram, YouTube and TikTok are one tap away.
+- **Lend a hand.** Ko-fi and Throne have their own buttons, apart from the social links.
+- **Keep it still.** Nothing moves for anyone whose device asks for reduced motion.
 - **Write an email.** The address is put together in the browser, so spam bots do not find it in the HTML.
 
 ## Run it locally
@@ -30,7 +33,7 @@ Open <http://localhost:8000>.
 
 ## Make your first change
 
-1. **Edit a link or a text.** Everything visitors read is in [`index.html`](index.html).
+1. **Edit a link or a text.** The Spanish text is in [`index.html`](index.html) and the English text in [`js/language.js`](js/language.js).
 2. **Look at it.** Reload the page and check it at desktop and phone widths.
 3. **Run the checks.** They catch missing files, images without a description, and titles or addresses that no longer agree.
 
@@ -38,17 +41,23 @@ Open <http://localhost:8000>.
    python3 -m unittest discover tests
    ```
 
+## Keep the schedule right
+
+Streams come from the Twitch calendar on their own. Two lists at the top of [`js/schedule.js`](js/schedule.js) are edited by hand: `USUAL_DAYS`, the days shown as unconfirmed until Twitch has them, and `DAYS_OFF`, the dates without a stream.
+
+## Publish
+
 GitHub Pages publishes every push to `main`, usually in under a minute.
 
 ## Where to look
 
 | Area | Files |
 | --- | --- |
-| Text, links and search metadata | [`index.html`](index.html) |
+| Spanish text, links and search metadata | [`index.html`](index.html) |
 | Page for unknown addresses | [`404.html`](404.html) |
 | Colors, type and layout | [`css/`](css/) |
-| Pause button and email link | [`js/`](js/) |
-| Avatar, backgrounds and share image | [`img/`](img/) |
+| Languages, schedule, mascot and email link | [`js/`](js/) |
+| Avatar, mascot, garden and share image | [`img/`](img/) |
 | Checks on the published files | [`tests/`](tests/) |
 
 [ARCHITECTURE.md](ARCHITECTURE.md) covers the rest, including the files that must not be deleted.
@@ -63,4 +72,4 @@ Read the [contribution guide](CONTRIBUTING.md) and the [code style](CODESTYLE.md
 
 ## License
 
-The repository does not currently specify a license. The fonts in [`fonts/`](fonts/) keep their own: Inter and Jersey 10 use the SIL Open Font License.
+The repository does not currently specify a license.

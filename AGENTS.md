@@ -5,7 +5,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and commits,
 [ARCHITECTURE.md](ARCHITECTURE.md) before moving files or responsibilities.
 
 - Code, comments, file names, documents and commits are in English. Text that
-  visitors read is in Spanish.
+  visitors read is in Spanish and English. Change both.
 - `CNAME` connects the site to its domain. Never delete or edit it as part of
   another change.
 - A push to `main` publishes the site. Do not push or rewrite history unless
