@@ -164,7 +164,7 @@ const DAYS_OFF = [];
   const describe = (next) => {
     const { kind, start, title, game } = shown;
     if (kind === 'live') {
-      return [site.t('watchLive'), [site.t('liveTitle')], next ? site.t('liveNext', { when: when(next.start) }) : ''];
+      return [site.t('liveTitle'), [site.t('livePlace')], next ? site.t('liveNext', { when: when(next.start) }) : ''];
     }
     const label = kind === 'usual' ? site.t('usual') : `${site.t('nextStream')} ${timeLeft(start)}`;
     const about = kind === 'usual' ? site.t(failed ? 'offline' : 'usualDetail')
@@ -204,10 +204,7 @@ const DAYS_OFF = [];
     }));
 
     twitch.parentElement.classList.toggle('live', live);
-    // The box takes visitors to the channel only while it is on.
     box.classList.toggle('live', live);
-    if (live) box.href = twitch.parentElement.href;
-    else box.removeAttribute('href');
     if (!shown) return;
     setText('leaf-day', capitalize(formatter(timezone.current, { weekday: 'short' }).format(shown.start).replace('.', '')));
     setText('leaf-date', formatter(timezone.current, { day: 'numeric' }, 'en').format(shown.start));

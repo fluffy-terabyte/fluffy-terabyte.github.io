@@ -4,13 +4,13 @@
 
 [Visit the site](https://fluffybyte.me) · [Run it locally](#run-it-locally) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
 
-![The fluffybyte.me page: a lilac and purple card over a pixel town of power lines, houses and a small white slime, with an animated avatar in a dashed ring, the name fluffy_byte in pixel letters, a calendar leaf with the next stream, the collab address and social links](docs/screenshot.jpg)
+![The fluffybyte.me page: a lilac and purple card over a pixel town of power lines, houses and a small white slime, with an animated avatar in a dashed ring, the name fluffy_byte in pixel letters, a calendar sheet with the next stream, a Twitch button and social links](docs/screenshot.jpg)
 
 *The page is in Spanish and English. Code and documents are in English.*
 
 ## What visitors can do
 
-- **Watch the stream.** The next stream comes first, on a calendar leaf. While the channel is live it turns orange and leads to Twitch. The schedule has the Twitch button.
+- **Watch the stream.** The next stream comes first, on a calendar sheet, with the Twitch button below. Both change while the channel is live.
 - **Check the week.** The schedule opens Monday to Sunday, in the visitor's own time zone or any other from the list. It comes from the Twitch calendar.
 - **Shake the wires.** The town behind the card changes with the hour of the visit. Presses and the mouse reach it.
 - **Read it in Spanish or English.** The page follows the browser's language and remembers a change.

@@ -74,52 +74,44 @@ header { padding: 1rem var(--gutter) 1.5rem; }
 /* The portrait takes the height the rest of the card leaves free. */
 .avatar { display: block; width: var(--portrait); height: var(--portrait); margin: 0 auto .5rem; padding: 3px; border: 8px dashed var(--turned); border-radius: 50%; }
 .wordmark { display: block; width: calc(68 * 5px); max-width: 100%; margin: 0 auto; }
-.tagline { margin-top: .375rem; font-size: 1.0625rem; line-height: 1.35; }
-.tagline > * { display: block; }
+.tagline { margin-top: .75rem; }
+.tagline svg { max-width: 100%; vertical-align: top; }
 .quiet { min-height: 2.75rem; padding: 0 .5rem; font-size: .9375rem; text-decoration: underline; text-underline-offset: .2em; }
 
 .board { padding: 0 var(--gutter); }
 h2 { font-size: 1.875rem; font-weight: 700; line-height: 1.2; }
 .stream { padding-top: 1.25rem; }
 .stream noscript a { text-decoration: underline; }
-/* A calendar leaf with the day, and the hour beside it. */
-.next-stream { display: flex; align-items: center; gap: 1.125rem; min-height: 6.75rem; padding: .875rem 1.125rem .875rem .875rem; border-radius: 1rem; background: var(--deep); text-align: left; }
+/* A sheet of a calendar, held by two rings: the wait on its strip, then the day, the hour and the way to the whole week. */
+.next-stream { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; border-radius: .75rem; background: linear-gradient(var(--near-3) 0 0) bottom / 100% calc(100% - 1.5rem) no-repeat; color: var(--ink); text-align: left; }
+.next-stream::before, .next-stream::after { content: ""; position: absolute; top: -.375rem; width: .5rem; height: 1rem; border-radius: .25rem; background: var(--sky); box-shadow: 0 0 0 2px var(--soil); }
+.next-stream::before { left: 2.5rem; }
+.next-stream::after { right: 2.5rem; }
 html:not(.js) :is(.next-stream, .open-week) { display: none; }
-.leaf { flex: none; width: 5rem; height: 5rem; overflow: hidden; border-radius: .75rem; background: var(--cream); color: var(--ink); text-align: center; }
-.leaf > * { display: block; font-weight: 700; }
-.leaf b { height: 1.625rem; background: var(--carrot); line-height: 1.625rem; }
-.leaf span { font-size: 2.25rem; line-height: 3.25rem; font-variant-numeric: tabular-nums; }
-.leaf svg { display: none; width: 3rem; height: 3rem; margin: 1rem; }
-.stream-label { color: var(--carrot); font-weight: 700; }
-#stream-detail { font-size: .9375rem; line-height: 1.4; text-wrap: balance; }
-@media (min-width: 40rem) {
-  .about { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: .875rem; }
-  #stream-detail { grid-column: 1 / 3; }
-}
-.next-stream.live { background: var(--carrot); color: var(--ink); }
-.next-stream.live .stream-label { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
-.next-stream.live .leaf { background: var(--ink); color: var(--cream); }
-.next-stream.live .leaf > :not(svg) { display: none; }
-.next-stream.live .leaf svg { display: block; }
+.stream-label { grid-column: 1 / -1; display: grid; place-content: center; min-height: 2.25rem; padding: .25rem 3.75rem; border-radius: .75rem .75rem 0 0; background: var(--turned); color: var(--cream); font-weight: 700; line-height: 1.25; text-align: center; text-wrap: balance; }
+.leaf { width: 6.5rem; padding: .625rem 0; border-right: 3px dashed var(--near-wire); text-align: center; font-weight: 700; line-height: 1.2; }
+.leaf > * { display: block; min-height: 1.2em; }
+.leaf b { font-size: 2.25rem; line-height: 1; min-height: 1em; font-variant-numeric: tabular-nums; }
+.next-stream div { padding: .625rem 1.125rem; }
+#stream-detail { font-size: .9375rem; line-height: 1.35; text-wrap: balance; }
+.next-stream.live .stream-label { background: var(--carrot); color: var(--ink); }
 
-.button, .support a { display: flex; align-items: center; justify-content: center; border-radius: .75rem; font-weight: 700; }
-.actions { display: flex; gap: .75rem; margin-top: .75rem; }
-.button, .open-week { min-height: 3.5rem; border-radius: .75rem; font-size: 1.125rem; }
-.button { flex: 1; gap: .75rem; background: var(--sky); color: var(--ink); }
-.button svg { width: 2rem; height: 2rem; }
-.open-week { padding: 0 1.5rem; background: var(--turned); font-weight: 700; }
-/* Stays in sight while the days scroll behind it. */
-.twitch { position: sticky; bottom: 1rem; margin-top: .75rem; background: var(--turned); color: var(--cream); box-shadow: 0 .75rem 0 .75rem var(--sky); }
-.twitch.live { background: var(--carrot); color: var(--ink); }
+.twitch, .support a { display: flex; align-items: center; justify-content: center; border-radius: .75rem; font-weight: 700; }
+.twitch { gap: .75rem; min-height: 3.5rem; margin-top: .75rem; background: var(--sky); color: var(--ink); font-size: 1.25rem; }
+.twitch svg { width: 2rem; }
+.twitch.live { background: var(--carrot); }
+.open-week { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; align-self: stretch; width: 7.25rem; border-radius: 0 0 .75rem 0; background: var(--sky); color: var(--turned); font-size: .9375rem; font-weight: 700; line-height: 1.2; }
+.open-week svg { width: 1.75rem; height: 1.75rem; }
 nav { margin-top: 1.375rem; }
 nav ul { display: flex; justify-content: center; }
 .links li, .support li { flex: 1; }
 .links a { display: block; font-size: .9375rem; font-weight: 600; }
-/* The icons are drawn on 16 pixels, so their size is always a multiple of it. */
-.links svg { display: block; width: 3rem; height: 3rem; margin: 0 auto; }
+.links svg { display: block; width: 2.5rem; height: 2.5rem; margin: 0 auto .125rem; }
 .support { gap: .75rem; }
 .support a { gap: .5rem; min-height: 3rem; border: 2px solid var(--sky); }
-.support svg { flex: none; width: 1.5rem; height: 1.5rem; }
+.support svg { flex: none; width: 1.75rem; height: 1.75rem; }
+.email { display: flex; align-items: center; justify-content: center; gap: .375rem; width: fit-content; min-height: 2.75rem; margin: .5rem auto 0; padding: 0 .5rem; font-weight: 700; }
+.email svg { width: 1.375rem; }
 
 .week { width: 30rem; max-width: calc(100% - 1.5rem); max-height: calc(100% - 1.5rem); margin: auto; border: 0; border-radius: var(--corner); background: var(--sky); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 .5rem 2rem rgba(35, 14, 42, .5); }
 .week::backdrop { background: rgba(35, 14, 42, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -143,63 +135,69 @@ nav ul { display: flex; justify-content: center; }
 .day.next { border-radius: .75rem; background: var(--soil); color: var(--cream); }
 .day.live b { color: var(--carrot); }
 
-footer { margin-top: 1.375rem; border-radius: 0 0 var(--corner) var(--corner); background: var(--sky); color: var(--ink); }
+footer { margin-top: .5rem; border-radius: 0 0 var(--corner) var(--corner); background: var(--sky); color: var(--ink); }
 footer a { display: grid; place-items: center; min-height: 3rem; }
 :lang(en) > .love-es, :lang(es) > .love-en { display: none; }
 
 @media (hover: hover) {
   footer a:hover { color: var(--turned); }
   .quiet:hover { text-decoration: underline 3px; }
-  .button:hover, .next-stream.live:hover { background: var(--cream); color: var(--ink); }
-  .open-week:hover { background: var(--sky); color: var(--ink); }
-  .links a:hover { color: var(--carrot); }
+  .twitch:hover { background: var(--cream); }
+  .open-week:hover { background: var(--turned); color: var(--cream); }
+  .links a:hover, .email:hover { color: var(--carrot); }
   .support a:hover { background: var(--sky); color: var(--ink); }
 }
-.button:active, .next-stream.live:active, nav a:active, .quiet:active, .open-week:active, .close:active { scale: .97; }
+.twitch:active, nav a:active, .email:active, .quiet:active, .close:active { scale: .97; }
 
 /* Short laptop windows. */
-@media (min-width: 40rem) and (max-height: 54rem) {
-  :root { --portrait: clamp(9.5rem, 100vh - 35rem, 15rem); }
+@media (min-width: 40rem) and (max-height: 56.5rem) {
+  :root { --portrait: clamp(8.75rem, 100vh - 36.25rem, 15rem); }
   header { padding-block: .75rem 1rem; }
   .wordmark { width: calc(68 * 4px); }
-  .stream { padding-top: .75rem; }
-  .button, .open-week { min-height: 3rem; }
-  nav, footer { margin-top: 1rem; }
-}
-@media (min-width: 40rem) and (max-height: 45rem) {
-  :root { --portrait: clamp(9.5rem, 100vh - 32rem, 15rem); }
-  .tagline { display: flex; justify-content: center; gap: .875rem; }
-  .next-stream { min-height: 6.25rem; padding-block: .625rem; }
-  nav, footer { margin-top: .75rem; }
+  .stream { padding-top: 1rem; }
+  .stream-label { min-height: 2rem; }
+  .next-stream div, .leaf { padding-block: .5rem; }
+  .twitch { min-height: 3rem; }
+  nav { margin-top: .875rem; }
   .support a, footer a { min-height: 2.75rem; }
+  .email, footer { margin-top: 0; }
+}
+@media (min-width: 40rem) and (max-height: 47.5rem) {
+  :root { --portrait: clamp(8.75rem, 100vh - 32.5rem, 15rem); }
+  .world { padding-block: .5rem; }
+  header { padding-bottom: .625rem; }
+  .tagline { margin-top: .5rem; }
+  .stream { padding-top: .75rem; }
+  .twitch { margin-top: .5rem; }
+  .links a { display: flex; align-items: center; justify-content: center; gap: .375rem; min-height: 2.75rem; font-size: .875rem; }
+  .links svg { flex: none; width: 1.75rem; height: 1.75rem; margin: 0; }
+  nav { margin-top: .5rem; }
 }
 @media (max-width: 40rem) {
-  :root { --px: 2px; --gutter: 1rem; --portrait: clamp(10rem, 100vh - 30rem, 11.5rem); }
+  :root { --px: 2px; --gutter: 1rem; --portrait: clamp(8.75rem, 100vh - 30rem, 11.5rem); }
   header { padding-block: .75rem 1.125rem; }
   .wordmark { width: calc(68 * 3px); }
-  .tagline { font-size: clamp(.8125rem, 3.7vw, 1.0625rem); }
   .stream { padding-top: 1rem; }
-  .next-stream { gap: .875rem; min-height: 8.25rem; padding-right: .875rem; }
-  .actions { flex-direction: column; gap: .5rem; }
-  .button, .open-week { flex: none; }
-  .open-week { min-height: 3rem; }
+  .leaf { width: 5.25rem; }
+  .stream-label { padding-inline: 1.75rem; font-size: clamp(.875rem, 4.1vw, 1rem); }
+  .next-stream::before { left: .875rem; }
+  .next-stream::after { right: .875rem; }
+  .next-stream div { padding: .625rem .875rem; }
+  .open-week { grid-column: 1 / -1; flex-direction: row; gap: .5rem; width: auto; min-height: 2.75rem; border-radius: 0 0 .75rem .75rem; font-size: 1rem; }
+  .open-week svg { width: 1.375rem; height: 1.375rem; }
   h2 { font-size: clamp(1.375rem, 7vw, 1.75rem); }
   .links a { font-size: clamp(.6875rem, 3.2vw, .875rem); }
   .support { gap: .5rem; }
   .support a { gap: .375rem; font-size: clamp(.75rem, 3.25vw, 1rem); }
-  .support svg { width: 1rem; height: 1rem; }
+  .support svg { width: 1.25rem; height: 1.25rem; }
 }
-@media (max-width: 22rem) { .support svg { display: none; } }
+@media (max-width: 22rem) {
+  .support svg { display: none; }
+  .stream-label { padding-inline: 1.375rem; font-size: .8125rem; }
+  .next-stream::before { left: .5rem; }
+  .next-stream::after { right: .5rem; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .week[open] { animation: open-week .2s cubic-bezier(.2, .8, .2, 1); }
   @keyframes open-week { from { opacity: 0; translate: 0 1rem; } }
-}
-
-/* Small phones: the whole week in one look. */
-@media (max-height: 38rem) {
-  .panel { padding-top: .75rem; }
-  #timezone { margin-top: 0; }
-  .days { margin-top: .25rem; }
-  .day { padding-block: .1875rem; }
-  .twitch { min-height: 3rem; margin-top: .5rem; }
 }

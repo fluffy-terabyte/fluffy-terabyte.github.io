@@ -46,8 +46,8 @@ GitHub Pages. Neither is controlled from this repository.
 - **Live means the channel is on.** The page asks for Twitch's live preview image,
   never the calendar. Twitch keeps that answer for one minute while the channel is
   off and five while it is on, so the notice can be that late.
-- **The icons are drawn on a grid of 16 pixels.** Show them at a multiple of 8 so
-  their edges stay sharp.
+- **Pixel letters are drawings.** The name, the line under it and the footer are SVG
+  paths, one for each language, with the text beside them for screen readers.
 - **The mascot is on hold.** Fluffysita's last version is in commit
   `b15ddce`, until her drawings and interactions are better.
 - **The town is decoration.** It draws 12 frames a second, stops while the page is
