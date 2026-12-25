@@ -26,7 +26,7 @@
   --cream: #fcf2ff;
   --dust: #dcc0e7;
   --carrot: #ffa063;
-  /* One sprite pixel. All the pixel art on the page uses it. */
+  /* One pixel of the town behind the card. */
   --px: 3px;
   --gutter: 1.5rem;
   --corner: 1.5rem;
@@ -53,9 +53,7 @@ ul, ol { list-style: none; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-a, button { -webkit-tap-highlight-color: initial; }
 .world {
-  -webkit-tap-highlight-color: transparent;
   position: relative;
   display: flex;
   align-items: center;
@@ -67,8 +65,7 @@ a, button { -webkit-tap-highlight-color: initial; }
 }
 .wired { position: absolute; top: 0; left: 0; z-index: -1; image-rendering: pixelated; pointer-events: none; }
 
-/* Sideways rubs reach the script, so a finger can pet her anywhere on the card. */
-.card { touch-action: pan-y pinch-zoom; position: relative; width: 37.5rem; max-width: 100%; border-radius: var(--corner); background: var(--soil); box-shadow: 0 .5rem 2rem rgba(35, 14, 42, .25); }
+.card { position: relative; width: 37.5rem; max-width: 100%; border-radius: var(--corner); background: var(--soil); box-shadow: 0 .5rem 2rem rgba(35, 14, 42, .25); }
 
 .sky { position: relative; z-index: 0; overflow: hidden; overflow: clip; border-radius: var(--corner) var(--corner) 0 0; background: var(--sky); color: var(--ink); }
 #language { position: absolute; top: .5rem; right: .75rem; }
@@ -107,7 +104,8 @@ nav ul { display: flex; justify-content: center; }
 .panel { position: relative; padding: 1.25rem 1rem 1rem; }
 .close { position: absolute; top: .5rem; right: .5rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
 .close svg { width: 1.5rem; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-#timezone { min-height: 2.75rem; max-width: 100%; padding: 0 .5rem; border: 0; background: none; color: inherit; font: inherit; field-sizing: content; cursor: pointer; }
+/* Safari draws its own box and arrow unless both are replaced. */
+#timezone { -webkit-appearance: none; appearance: none; min-height: 2.75rem; max-width: 100%; margin-top: .5rem; padding: 0 2rem 0 1rem; border: 0; border-radius: .75rem; background: conic-gradient(from -45deg at 50% 100%, var(--ink) 90deg, transparent 0) right .75rem center / 12px 6px no-repeat var(--near-3); text-align-last: center; text-decoration: none; color: inherit; font: inherit; field-sizing: content; cursor: pointer; }
 #timezone option { background: var(--cream); color: var(--ink); }
 .days { margin-top: .75rem; text-align: left; }
 .day { display: grid; grid-template-columns: 1.125rem 1fr auto; column-gap: .875rem; padding: .5rem .75rem; line-height: 1.35; }
@@ -128,43 +126,6 @@ nav ul { display: flex; justify-content: center; }
 footer { margin-top: .5rem; border-radius: 0 0 var(--corner) var(--corner); background: var(--sky); color: var(--ink); }
 footer a { display: grid; place-items: center; min-height: 2.75rem; }
 :lang(en) > .love-es, :lang(es) > .love-en { display: none; }
-
-.mascot {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 3;
-  width: calc(36 * var(--px));
-  height: calc(36 * var(--px));
-  background: url(../img/fluffysita.png) 0 0 / calc(432 * var(--px)) auto no-repeat;
-  image-rendering: pixelated;
-  transform-origin: 50% 100%;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.mascot.held { cursor: grabbing; }
-/* Down among the links, presses go through her. */
-.mascot.airborne, .mascot.perched { pointer-events: none; }
-.mascot:focus-visible { outline: 3px solid var(--carrot); outline-offset: -4px; }
-.bubble {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 4;
-  box-sizing: content-box;
-  width: max-content;
-  padding: .375rem .75rem;
-  background: #fff;
-  color: var(--ink);
-  font-weight: 600;
-  line-height: 1.35;
-  border-radius: .5rem;
-  text-wrap: balance;
-  pointer-events: none;
-}
 
 @media (hover: hover) {
   footer a:hover { color: var(--turned); }

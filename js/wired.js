@@ -1,8 +1,8 @@
 // The town behind the card, seen on an old monitor: power lines that carry bits, houses whose
 // shadows crawl, and the laboratory of fluffy_byte's story. A bunny floats in the tube she came
 // from, and Conejito, the slime, waits by the broken one. The header is full of the same liquid.
-// Presses and landings shake the lines and let bubbles go, and the mouse bends the signal.
-const wired = (() => {
+// Presses shake the lines and let bubbles go, and the mouse bends the signal.
+(() => {
   // Pixel art does not need the screen's frame rate.
   const FRAME = 1000 / 12;
   const TILE = 256;
@@ -446,7 +446,7 @@ const wired = (() => {
     if (!isStill()) timer = setTimeout(run, FRAME);
   };
 
-  // A press or a landing shakes the lines and sends bits both ways.
+  // A press shakes the lines and sends bits both ways.
   const ripple = (clientX, clientY, force = 0.14) => {
     if (isStill()) return;
     const x = (clientX + scrollX) / cell;
@@ -471,6 +471,4 @@ const wired = (() => {
   document.addEventListener('site:motion', run);
   dialog?.addEventListener('close', run);
   new ResizeObserver(() => { measure(); run(); }).observe(document.body);
-
-  return { ripple };
 })();

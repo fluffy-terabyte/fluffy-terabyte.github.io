@@ -13,7 +13,7 @@ const USUAL_DAYS = [
 // which week of a repeating stream was cancelled.
 const DAYS_OFF = [];
 
-const schedule = (() => {
+(() => {
   const CALENDAR = 'https://api.twitch.tv/helix/schedule/icalendar?broadcaster_id=1509377990';
   // Twitch redirects this preview to a placeholder while the channel is offline.
   const LIVE_PREVIEW = 'https://static-cdn.jtvnw.net/previews-ttv/live_user_fluffy_byte-80x45.jpg';
@@ -160,6 +160,7 @@ const schedule = (() => {
   };
 
   const render = () => {
+    twitch.textContent = site.t(live ? 'watchLive' : 'watch');
     // A usual day shown now could be wrong a moment later, so nothing is said until Twitch answers.
     if (!loaded) {
       setText('stream-label', isSlow ? site.t('loading') : '');
@@ -189,7 +190,6 @@ const schedule = (() => {
       return onDate.length ? onDate.map(row) : dayOff(date, date < noon);
     }));
 
-    twitch.textContent = site.t(live ? 'watchLive' : 'watch');
     twitch.parentElement.classList.toggle('live', live);
     if (!shown) return;
     const [label, title, detail] = describe(next);
@@ -219,7 +219,7 @@ const schedule = (() => {
 
   render();
   setTimeout(() => { isSlow = true; if (!loaded) render(); }, SLOW);
-  const ready = Promise.all([loadCalendar(), checkLive()]).then(() => {
+  Promise.all([loadCalendar(), checkLive()]).then(() => {
     loaded = true;
     render();
   });
@@ -231,18 +231,4 @@ const schedule = (() => {
   }, 120e3);
   document.addEventListener('site:language', render);
   document.addEventListener('site:timezone', render);
-
-  return {
-    ready,
-    // The key of what the mascot says about the next stream.
-    get line() {
-      if (shown?.kind === 'planned') {
-        return shown.start - Date.now() < 60 * MINUTE ? 'saySoon' : 'sayPlanned';
-      }
-      return { live: 'sayLive', usual: 'sayUsual' }[shown?.kind] || 'sayIdle';
-    },
-    get values() { return { left: shown ? timeLeft(shown.start) : '', now: hour(Date.now(), timezone.device) }; },
-    get visitorHour() { return Number(new Intl.DateTimeFormat('en', { timeZone: timezone.device, hour: 'numeric', hourCycle: 'h23' }).format()); },
-    get visitorDay() { return isoDay(Date.now(), timezone.device).slice(5); },
-  };
 })();

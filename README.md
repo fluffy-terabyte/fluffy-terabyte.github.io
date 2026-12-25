@@ -12,8 +12,7 @@
 
 - **Watch the stream.** The next stream and the Twitch button come first. The button changes while the channel is live.
 - **Check the week.** The schedule opens Monday to Sunday, in the visitor's own time zone or any other from the list. It comes from the Twitch calendar.
-- **Play with Fluffysita.** The mascot hops from edge to edge of the card, sits on its buttons and comes when someone presses an empty spot. She likes having her head petted, and gets angry when squished too often.
-- **Shake the wires.** The town behind the card changes with the hour of the visit. Presses, the mouse and Fluffysita's landings all reach it.
+- **Shake the wires.** The town behind the card changes with the hour of the visit. Presses and the mouse reach it.
 - **Read it in Spanish or English.** The page follows the browser's language and remembers a change.
 - **Follow along.** Discord, X, Instagram, YouTube and TikTok are one tap away.
 - **Lend a hand.** Ko-fi and Throne have their own buttons, apart from the social links.
@@ -57,8 +56,8 @@ GitHub Pages publishes every push to `main`, usually in under a minute.
 | Spanish text, links and search metadata | [`index.html`](index.html) |
 | Page for unknown addresses | [`404.html`](404.html) |
 | Colors, type and layout | [`css/`](css/) |
-| Languages, schedule, background, mascot and email link | [`js/`](js/) |
-| Avatar, mascot, schedule icons and share image | [`img/`](img/) |
+| Languages, schedule, background and email link | [`js/`](js/) |
+| Avatar, schedule icons and share image | [`img/`](img/) |
 | Checks on the published files | [`tests/`](tests/) |
 
 [ARCHITECTURE.md](ARCHITECTURE.md) covers the rest, including the files that must not be deleted.
