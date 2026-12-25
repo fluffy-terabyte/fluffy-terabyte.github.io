@@ -135,6 +135,7 @@ const DAYS_OFF = [];
 
   const days = document.getElementById('days');
   const twitch = document.getElementById('twitch-label');
+  const box = document.getElementById('next-stream');
   const time = document.getElementById('stream-time');
   let shown = null;
 
@@ -163,7 +164,7 @@ const DAYS_OFF = [];
   const describe = (next) => {
     const { kind, start, title, game } = shown;
     if (kind === 'live') {
-      return [next ? site.t('liveNext', { when: when(next.start) }) : '', [site.t('liveTitle')], ''];
+      return [site.t('watchLive'), [site.t('liveTitle')], next ? site.t('liveNext', { when: when(next.start) }) : ''];
     }
     const label = kind === 'usual' ? site.t('usual') : `${site.t('nextStream')} ${timeLeft(start)}`;
     const about = kind === 'usual' ? site.t(failed ? 'offline' : 'usualDetail')
@@ -203,10 +204,24 @@ const DAYS_OFF = [];
     }));
 
     twitch.parentElement.classList.toggle('live', live);
+    // The box takes visitors to the channel only while it is on.
+    box.classList.toggle('live', live);
+    if (live) box.href = twitch.parentElement.href;
+    else box.removeAttribute('href');
     if (!shown) return;
+    setText('leaf-day', capitalize(formatter(timezone.current, { weekday: 'short' }).format(shown.start).replace('.', '')));
+    setText('leaf-date', formatter(timezone.current, { day: 'numeric' }, 'en').format(shown.start));
     const [label, title, detail] = describe(next);
     setText('stream-label', label);
-    if (time.textContent !== title.join(' ')) time.replaceChildren(...title.flatMap((part, index) => [index ? ' ' : '', child('span', part)]));
+    if (time.textContent !== title.join(' ')) {
+      time.replaceChildren(title.join(' '));
+      // The calendar leaf already shows the day, so here it is only for screen readers.
+      if (title.length > 1) {
+        const day = child('span', title[0]);
+        day.className = 'hidden-text';
+        time.replaceChildren(day, ` ${title[1]}`);
+      }
+    }
     setText('stream-detail', detail);
   };
 
