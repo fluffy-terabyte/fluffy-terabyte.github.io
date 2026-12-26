@@ -46,7 +46,7 @@ const site = (() => {
       role: 'VTuber and electronic bunny',
       avatar: 'Drawing of fluffy_byte, with black hair and purple eyes',
       week: 'Schedule',
-      openWeek: 'See schedule',
+      openWeek: 'Schedule',
       close: 'Close',
       timezone: 'Time zone for the schedule',
       follow: 'Follow me',
